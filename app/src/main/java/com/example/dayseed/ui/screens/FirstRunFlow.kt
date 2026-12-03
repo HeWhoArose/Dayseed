@@ -141,6 +141,10 @@ fun FirstRunFlow(
 
     BackHandler(enabled = stepIndex > 0) { setStep(stepIndex - 1) }
 
+    // A plain Box does not set the text colour, which left unstyled text dark-on-dark in dark mode.
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.material3.LocalContentColor provides MaterialTheme.colorScheme.onBackground
+    ) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -304,6 +308,7 @@ fun FirstRunFlow(
                 }
             }
         }
+    }
     }
 }
 

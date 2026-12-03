@@ -129,7 +129,7 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
             .imePadding()
             .padding(horizontal = 16.dp)
             .testTag("journal_screen"),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 28.dp),
+        contentPadding = PaddingValues(top = 8.dp, bottom = com.example.dayseed.ui.components.DayseedSpacing.FabBottomClearance),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item {

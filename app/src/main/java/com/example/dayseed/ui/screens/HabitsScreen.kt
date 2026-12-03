@@ -138,7 +138,7 @@ fun HabitsScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .testTag("habits_directory_list"),
-            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 16.dp),
+            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = com.example.dayseed.ui.components.DayseedSpacing.FabBottomClearance),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // Header

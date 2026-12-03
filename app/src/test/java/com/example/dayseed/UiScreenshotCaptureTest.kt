@@ -317,6 +317,7 @@ class UiScreenshotCaptureTest {
     @Test fun wide_411() = suite("wide411", 411, 891, scenes = listOf("today", "insights"))
     @Test fun firstrun_flow_360() = suite("flow360", 360, 800, withData = false, flow = true, scenes = (0..5).map { "fr_$it" })
     @Test fun firstrun_flow_320_font150() = suite("flow320", 320, 640, fontScale = 1.5f, withData = false, flow = true, scenes = (0..5).map { "fr_$it" })
+    @Test fun firstrun_flow_dark() = suite("flowdark", 360, 800, dark = true, withData = false, flow = true, scenes = (0..5).map { "fr_$it" })
     @Test fun tall_360() = suite("tall360", 360, 2600, scenes = listOf("grove", "journal", "insights", "record"))
     @Test fun firstrun_360() = suite("firstrun360", 360, 800, withData = false, scenes = listOf("today", "habits", "journal", "insights"))
 }
