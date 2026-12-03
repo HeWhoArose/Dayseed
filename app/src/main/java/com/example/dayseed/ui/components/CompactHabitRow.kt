@@ -245,7 +245,7 @@ fun CompactHabitRow(
             }
 
             // D-042 low-frequency retrospective journal prompt (unchanged wording and tags).
-            if (retrospectivePromptEligible && onOpenRetrospectiveJournal != null) {
+            if (retrospectivePromptEligible && progress?.isGoalReached != true && onOpenRetrospectiveJournal != null) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -258,7 +258,7 @@ fun CompactHabitRow(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Tough week for ${habit.name}? Reflect or adjust anytime.",
+                        text = "Rough week with ${habit.name}? Write a note about it, or adjust the habit whenever you like.",
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onPrimaryContainer,
                         modifier = Modifier.weight(1f)

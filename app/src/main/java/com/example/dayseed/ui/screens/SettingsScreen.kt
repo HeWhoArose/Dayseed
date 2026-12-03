@@ -176,8 +176,8 @@ fun SettingsScreen(
             // SECTION 1: Appearance & personalisation
             item {
                 SettingsSectionLabel(
-                    text = "Appearance & personalisation",
-                    supporting = "Theme atmosphere, weekly calendar start, and motion comfort."
+                    text = "Look and feel",
+                    supporting = "Your name, theme, the first day of the week, and animation."
                 )
             }
             item {

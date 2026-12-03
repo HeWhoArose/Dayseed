@@ -1455,7 +1455,7 @@ enum class HonestCalendarDateState(
     val shortBadge: String,
     val nonColorIndicator: String
 ) {
-    COMPLETED_TARGET_MET("Completed / Target Met", "Met", "✓"),
+    COMPLETED_TARGET_MET("Done · goal reached", "Met", "✓"),
     PARTIAL_OR_TINY_PROGRESS("Partial / Tiny Progress", "Partial", "◐"),
     REST_DAY_PLANNED_PAUSE("Rest Day / Planned Pause", "Rest", "⏸"),
     PAUSED_DATE_RANGE("Paused Date Range", "Paused", "⏸"),
@@ -1551,7 +1551,7 @@ data class DayDetailSummary(
 
 enum class WeeklyPeriodStatus(val label: String) {
     ABOVE_TARGET("🔥 Above Target"),
-    MET("✓ Target Met"),
+    MET("✓ Goal reached"),
     IN_PROGRESS("⟳ Week in Progress"),
     MISSED("○ Not Met"),
     PAUSED("⏸ Paused"),

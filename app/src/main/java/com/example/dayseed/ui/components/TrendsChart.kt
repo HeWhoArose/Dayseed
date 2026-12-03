@@ -63,7 +63,7 @@ fun TrendsChartCard(
             )
             Text(
                 text = if (totalScheduled == 0) "Nothing was scheduled in this period."
-                else "$totalMet of $totalScheduled habit-days met",
+                else "$totalMet of $totalScheduled planned check-ins done",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.testTag("insights_trends_summary")

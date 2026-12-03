@@ -87,7 +87,7 @@ class Phase250ScreensTest {
         layout(activity)
         val summary = node(activity, "insights_trends_summary")!!.config.getOrNull(SemanticsProperties.Text)!!.joinToString("") { it.text }
         // 12 full days x 3 + today 2 of 4 = 38 met of 40 scheduled; one day with nothing scheduled adds none.
-        assertEquals("38 of 40 habit-days met", summary)
+        assertEquals("38 of 40 planned check-ins done", summary)
         val quietDay = node(activity, "trend_day_${today.minusDays(1)}")!!.config.getOrNull(SemanticsProperties.ContentDescription)!!.joinToString(" ")
         assertTrue(quietDay, quietDay.contains("nothing scheduled"))
         node(activity, "trend_day_$today")!!.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.OnClick)!!.action!!.invoke()

@@ -199,9 +199,7 @@ class FirstRunFlowTest {
         click(activity, "first_run_next_btn")                       // -> safety copy
         assertNotNull(node(activity, "auto_backup_controls"))
         assertEquals("Off until a folder is chosen", "false", repo.getSettingString("auto_backup_enabled", "false"))
-        click(activity, "first_run_next_btn")                       // -> tour 1
-        click(activity, "first_run_next_btn")                       // -> tour 2
-        click(activity, "first_run_next_btn")                       // -> tour 3
+        click(activity, "first_run_next_btn")                       // -> tour
         assertNotNull("Last step offers planting the first habit", node(activity, "first_run_finish_btn"))
         click(activity, "first_run_finish_btn")
         assertEquals("Sam Lee", repo.getSettingString("display_name", ""))

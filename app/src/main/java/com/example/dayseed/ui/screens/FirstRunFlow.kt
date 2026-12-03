@@ -95,7 +95,7 @@ fun localeWeekStartSuggestion(locale: Locale = Locale.getDefault()): DayOfWeek {
     return if (first == DayOfWeek.SUNDAY || first == DayOfWeek.SATURDAY) first else DayOfWeek.MONDAY
 }
 
-private enum class FirstRunStep { WELCOME, THEME, WEEK, REMINDERS, AUTO_BACKUP, TOUR_LOG, TOUR_GROVE, TOUR_JOURNAL }
+private enum class FirstRunStep { WELCOME, THEME, WEEK, REMINDERS, AUTO_BACKUP, TOUR }
 
 private val SETUP_STEPS = listOf(FirstRunStep.WELCOME, FirstRunStep.THEME, FirstRunStep.WEEK, FirstRunStep.REMINDERS, FirstRunStep.AUTO_BACKUP)
 
@@ -263,9 +263,12 @@ fun FirstRunFlow(
                             showBackUpNow = false
                         )
                     }
-                    FirstRunStep.TOUR_LOG -> TourCard(Icons.Default.Add, "Tap + to log", "On Today, tap + on a habit to mark it done or add an amount. Slipped? An Undo appears for a few seconds.")
-                    FirstRunStep.TOUR_GROVE -> TourCard(Icons.Default.Eco, "Streaks grow your Grove", "Keep a habit going and a sapling grows into a tree. Rest days never punish you: your progress is more than your streak.")
-                    FirstRunStep.TOUR_JOURNAL -> TourCard(Icons.Default.Book, "Note how it felt", "Add a short journal note, with a mood, from the Journal or a habit's + menu. Tap a mood in the Journal to see the days you felt it.")
+                    FirstRunStep.TOUR -> {
+                        StepTitle("How Dayseed works", "Three things to know. You can read this again any time in Settings.")
+                        TourCard(Icons.Default.Add, "Tap + to log", "Once you have a habit, tap + on its row to mark it done or add an amount. Slipped? An Undo appears for a few seconds.")
+                        TourCard(Icons.Default.Eco, "Streaks grow your Grove", "Keep a habit going and a little tree grows. Rest days never punish you: your progress is more than your streak.")
+                        TourCard(Icons.Default.Book, "Note how it felt", "Add a short journal note with a mood from the Journal tab. Tap a mood there to see the days you felt it.")
+                    }
                 }
                 Spacer(modifier = Modifier.height(4.dp))
             }
@@ -282,7 +285,7 @@ fun FirstRunFlow(
                         modifier = Modifier.testTag("first_run_back_btn")
                     )
                 }
-                if (step == FirstRunStep.TOUR_JOURNAL) {
+                if (step == FirstRunStep.TOUR) {
                     DayseedPrimaryButton(
                         text = "Plant a habit", icon = Icons.Default.Add,
                         onClick = { finish(true) },
@@ -309,9 +312,9 @@ fun FirstRunFlow(
 fun HowDayseedWorksPanel() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.testTag("how_dayseed_works_panel")) {
         Text("How Dayseed works", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.dayseedHeading())
-        TourCard(Icons.Default.Add, "Tap + to log", "On Today, tap + on a habit to mark it done or add an amount. Slipped? An Undo appears for a few seconds.")
-        TourCard(Icons.Default.Eco, "Streaks grow your Grove", "Keep a habit going and a sapling grows into a tree. Rest days never punish you: your progress is more than your streak.")
-        TourCard(Icons.Default.Book, "Note how it felt", "Add a short journal note, with a mood, from the Journal or a habit's + menu. Tap a mood in the Journal to see the days you felt it.")
+        TourCard(Icons.Default.Add, "Tap + to log", "Once you have a habit, tap + on its row to mark it done or add an amount. Slipped? An Undo appears for a few seconds.")
+        TourCard(Icons.Default.Eco, "Streaks grow your Grove", "Keep a habit going and a little tree grows. Rest days never punish you: your progress is more than your streak.")
+        TourCard(Icons.Default.Book, "Note how it felt", "Add a short journal note with a mood from the Journal tab. Tap a mood there to see the days you felt it.")
         Spacer(modifier = Modifier.height(16.dp))
     }
 }
