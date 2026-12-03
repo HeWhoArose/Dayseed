@@ -63,6 +63,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.dayseed.DayseedViewModel
+import com.example.dayseed.data.AutoBackupManager
 import com.example.dayseed.data.NotificationStyle
 import com.example.dayseed.ui.components.DayseedOpeningBrandLockup
 import com.example.dayseed.ui.components.DayseedPrimaryButton
@@ -94,9 +95,9 @@ fun localeWeekStartSuggestion(locale: Locale = Locale.getDefault()): DayOfWeek {
     return if (first == DayOfWeek.SUNDAY || first == DayOfWeek.SATURDAY) first else DayOfWeek.MONDAY
 }
 
-private enum class FirstRunStep { WELCOME, THEME, WEEK, REMINDERS, TOUR_LOG, TOUR_GROVE, TOUR_JOURNAL }
+private enum class FirstRunStep { WELCOME, THEME, WEEK, REMINDERS, AUTO_BACKUP, TOUR_LOG, TOUR_GROVE, TOUR_JOURNAL }
 
-private val SETUP_STEPS = listOf(FirstRunStep.WELCOME, FirstRunStep.THEME, FirstRunStep.WEEK, FirstRunStep.REMINDERS)
+private val SETUP_STEPS = listOf(FirstRunStep.WELCOME, FirstRunStep.THEME, FirstRunStep.WEEK, FirstRunStep.REMINDERS, FirstRunStep.AUTO_BACKUP)
 
 /**
  * First-launch flow: name (optional), appearance, week start, reminders, then a short skippable tour.
@@ -251,6 +252,17 @@ fun FirstRunFlow(
                             )
                         }
                     }
+                    FirstRunStep.AUTO_BACKUP -> {
+                        StepTitle("Keep a safety copy?", "Dayseed can save a backup file into a folder you choose, about once a day, whenever you open the app. You can skip this and back up by hand later in Settings.")
+                        val settings by viewModel.appSettings.collectAsState()
+                        AutoBackupControls(
+                            viewModel = viewModel,
+                            enabled = settings[AutoBackupManager.KEY_ENABLED]?.valueText == "true",
+                            folderUri = settings[AutoBackupManager.KEY_FOLDER]?.valueText.orEmpty(),
+                            status = settings[AutoBackupManager.KEY_LAST_STATUS]?.valueText.orEmpty(),
+                            showBackUpNow = false
+                        )
+                    }
                     FirstRunStep.TOUR_LOG -> TourCard(Icons.Default.Add, "Tap + to log", "On Today, tap + on a habit to mark it done or add an amount. Slipped? An Undo appears for a few seconds.")
                     FirstRunStep.TOUR_GROVE -> TourCard(Icons.Default.Eco, "Streaks grow your Grove", "Keep a habit going and a sapling grows into a tree. Rest days never punish you: your progress is more than your streak.")
                     FirstRunStep.TOUR_JOURNAL -> TourCard(Icons.Default.Book, "Note how it felt", "Add a short journal note, with a mood, from the Journal or a habit's + menu. Tap a mood in the Journal to see the days you felt it.")
@@ -278,7 +290,7 @@ fun FirstRunFlow(
                     )
                 } else {
                     DayseedPrimaryButton(
-                        text = if (step == FirstRunStep.REMINDERS) "Continue" else "Next",
+                        text = if (step == FirstRunStep.REMINDERS || step == FirstRunStep.AUTO_BACKUP) "Continue" else "Next",
                         onClick = {
                             if (step == FirstRunStep.WELCOME) saveName()
                             if (step == FirstRunStep.WEEK) saveWeekStart()
@@ -382,5 +394,65 @@ private fun TourCard(icon: ImageVector, title: String, body: String) {
             Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.dayseedHeading())
             Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+    }
+}
+
+/** Switch, folder and status for automatic backup; shared by the first-run flow and Settings. */
+@Composable
+fun AutoBackupControls(
+    viewModel: DayseedViewModel,
+    enabled: Boolean,
+    folderUri: String,
+    status: String,
+    showBackUpNow: Boolean
+) {
+    val context = LocalContext.current
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
+            }
+            viewModel.enableAutoBackup(uri.toString())
+        }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("auto_backup_controls")) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text("Back up automatically", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            androidx.compose.material3.Switch(
+                checked = enabled,
+                onCheckedChange = { on ->
+                    if (!on) viewModel.disableAutoBackup()
+                    else if (folderUri.isBlank()) picker.launch(null)
+                    else viewModel.enableAutoBackup(folderUri)
+                },
+                modifier = Modifier.testTag("auto_backup_switch")
+            )
+        }
+        Text(
+            "Folder: ${AutoBackupManager.folderLabel(folderUri.ifBlank { null })}",
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.testTag("auto_backup_folder_text")
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            DayseedSecondaryButton(
+                text = if (folderUri.isBlank()) "Choose folder" else "Change folder",
+                onClick = { picker.launch(null) },
+                modifier = Modifier.testTag("auto_backup_choose_btn")
+            )
+            if (showBackUpNow && folderUri.isNotBlank()) {
+                DayseedSecondaryButton(text = "Back up now", onClick = { viewModel.backUpNow() }, modifier = Modifier.testTag("auto_backup_now_btn"))
+            }
+        }
+        if (status.isNotBlank()) {
+            Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("auto_backup_status_text"))
+        }
+        Text(
+            "Backup files are readable copies of your habits and journal. Choose a folder only you can open.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }

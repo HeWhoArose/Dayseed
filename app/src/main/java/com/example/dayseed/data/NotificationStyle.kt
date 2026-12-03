@@ -56,7 +56,7 @@ internal object NotificationStyle {
             accent = scheme.primary.toArgb(),
             canvas = scheme.background.toArgb(),
             daypart = daypart,
-            greeting = greetingFor(daypart)
+            greeting = greetingFor(daypart, time = now)
         )
     }
 

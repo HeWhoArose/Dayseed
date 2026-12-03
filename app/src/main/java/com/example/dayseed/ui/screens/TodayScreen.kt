@@ -325,7 +325,7 @@ fun TodayScreen(
                         viewModel.repository.setSettingSync("onboarding_completed", "BOOL", "true")
                     },
                     dateLabel = today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d")),
-                    greeting = greetingFor(daypart, greetingName),
+                    greeting = greetingFor(daypart, greetingName, nowLocal),
                     showColdLaunchTag = !hasShownColdLaunchScene,
                     onUndo = if (activeUndoToken != null) {
                         { viewModel.triggerUndo() }
@@ -378,7 +378,7 @@ fun TodayScreen(
                     ) {
                         TodayHeaderText(
                             dateLabel = today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d")),
-                            greeting = greetingFor(daypart, greetingName),
+                            greeting = greetingFor(daypart, greetingName, nowLocal),
                             modifier = Modifier.weight(1f)
                         )
                         if (showCornerArtwork) {

@@ -539,6 +539,34 @@ class DayseedViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             withContext(ioDispatcher) {
                 repository.evaluateScheduledHabitEndingsSync()
+                runCatching { com.example.dayseed.data.AutoBackupManager.runIfDue(getApplication(), repository) }
+            }
+        }
+    }
+
+    /** Remembers the chosen backup folder, turns automatic backup on and makes the first backup. */
+    fun enableAutoBackup(folderUri: String) {
+        viewModelScope.launch {
+            withContext(ioDispatcher) {
+                repository.setSettingSync(com.example.dayseed.data.AutoBackupManager.KEY_FOLDER, "STRING", folderUri)
+                repository.setSettingSync(com.example.dayseed.data.AutoBackupManager.KEY_ENABLED, "BOOL", "true")
+                _userMessage.value = com.example.dayseed.data.AutoBackupManager.backUpNow(getApplication(), repository)
+            }
+        }
+    }
+
+    fun disableAutoBackup() {
+        viewModelScope.launch {
+            withContext(ioDispatcher) {
+                repository.setSettingSync(com.example.dayseed.data.AutoBackupManager.KEY_ENABLED, "BOOL", "false")
+            }
+        }
+    }
+
+    fun backUpNow() {
+        viewModelScope.launch {
+            withContext(ioDispatcher) {
+                _userMessage.value = com.example.dayseed.data.AutoBackupManager.backUpNow(getApplication(), repository)
             }
         }
     }

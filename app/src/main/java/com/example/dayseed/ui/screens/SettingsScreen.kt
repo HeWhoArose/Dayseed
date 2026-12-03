@@ -343,6 +343,14 @@ fun SettingsScreen(
                     )
                     SettingsRowDivider()
                     SettingsRow(
+                        label = "Automatic backup",
+                        summary = if (appSettings[com.example.dayseed.data.AutoBackupManager.KEY_ENABLED]?.valueText == "true") "On · daily to a folder you chose" else "Off · save a copy to a folder each day",
+                        icon = Icons.Default.Backup,
+                        onClick = { activeSheet = SettingsSheet.AUTO_BACKUP },
+                        testTag = "settings_row_auto_backup"
+                    )
+                    SettingsRowDivider()
+                    SettingsRow(
                         label = "How Dayseed works",
                         summary = "A quick tour of logging, the Grove and the Journal",
                         icon = Icons.Default.Info,
@@ -420,6 +428,7 @@ fun SettingsScreen(
                     SettingsSheet.ABOUT -> AboutPanel()
                     SettingsSheet.NAME -> NamePanel(viewModel, displayName) { activeSheet = null }
                     SettingsSheet.TOUR -> HowDayseedWorksPanel()
+                    SettingsSheet.AUTO_BACKUP -> AutoBackupPanel(viewModel)
                 }
             }
         }

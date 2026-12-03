@@ -113,7 +113,7 @@ import java.time.DayOfWeek
  * quick preferences and unifying Journal Export + Portable Backup into a cohesive Data sub-screen.
  */
 enum class SettingsSheet {
-    APPEARANCE, WEEK_START, REMINDERS, PRIVACY, REMOVED_HABITS, ABOUT, NAME, TOUR
+    APPEARANCE, WEEK_START, REMINDERS, PRIVACY, REMOVED_HABITS, ABOUT, NAME, TOUR, AUTO_BACKUP
 }
 
 enum class DataSubScreenSection {
@@ -863,6 +863,21 @@ fun RemovedHabitsPanel(
             }
         )
     }
+    Spacer(modifier = Modifier.height(20.dp))
+}
+
+@Composable
+fun AutoBackupPanel(viewModel: DayseedViewModel) {
+    val settings by viewModel.appSettings.collectAsState()
+    PanelTitle("Automatic backup", "Saves a backup file into a folder you choose, about once a day when you open Dayseed. The newest 7 are kept.")
+    Spacer(modifier = Modifier.height(12.dp))
+    AutoBackupControls(
+        viewModel = viewModel,
+        enabled = settings[com.example.dayseed.data.AutoBackupManager.KEY_ENABLED]?.valueText == "true",
+        folderUri = settings[com.example.dayseed.data.AutoBackupManager.KEY_FOLDER]?.valueText.orEmpty(),
+        status = settings[com.example.dayseed.data.AutoBackupManager.KEY_LAST_STATUS]?.valueText.orEmpty(),
+        showBackUpNow = true
+    )
     Spacer(modifier = Modifier.height(20.dp))
 }
 

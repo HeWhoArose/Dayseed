@@ -65,8 +65,9 @@ fun resolveDayseedArtworkBlend(
  * Period wording stays a clock concept; it never implies a fixed duration ("month"-style
  * duration rules do not apply here).
  */
-fun greetingFor(daypart: BotanicalDaypart, name: String = ""): String {
-    val base = greetingBase(daypart)
+fun greetingFor(daypart: BotanicalDaypart, name: String = "", time: java.time.LocalTime? = null): String {
+    // The Night theme starts at 19:00, but "Good night" only reads right from 20:00.
+    val base = if (daypart == BotanicalDaypart.NIGHT && time != null && time.hour == 19) "Good evening" else greetingBase(daypart)
     return if (name.isBlank()) base else "$base, ${name.trim()}"
 }
 

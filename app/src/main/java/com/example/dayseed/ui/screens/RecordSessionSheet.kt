@@ -692,13 +692,13 @@ fun RecordSessionSheet(
 
                         if (projectedActiveTotal > BigInteger.ZERO) {
                             Text(
-                                text = projectedBand.encouragementQuote,
+                                text = projectedBand.quoteForDate(selectedDate),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         } else {
                             Text(
-                                text = existingBand.encouragementQuote,
+                                text = existingBand.quoteForDate(selectedDate),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

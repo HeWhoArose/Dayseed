@@ -164,6 +164,21 @@ class FirstRunFlowTest {
         assertEquals(DayOfWeek.MONDAY, localeWeekStartSuggestion(Locale.UK))
         assertEquals("Good morning", greetingFor(BotanicalDaypart.MORNING))
         assertEquals("Good morning, Sam", greetingFor(BotanicalDaypart.MORNING, "Sam"))
+        assertEquals("Good evening", greetingFor(BotanicalDaypart.NIGHT, "", java.time.LocalTime.of(19, 30)))
+        assertEquals("Good night", greetingFor(BotanicalDaypart.NIGHT, "", java.time.LocalTime.of(20, 0)))
+        val d1 = java.time.LocalDate.of(2026, 11, 14); val d2 = d1.plusDays(1)
+        val b = com.example.dayseed.data.ProgressBand.HALFWAY
+        assertTrue(setOf(b.quoteForDate(d1), b.quoteForDate(d2)) == setOf(b.encouragementQuote, b.motivationQuote))
+        assertEquals(b.quoteForDate(d1), b.quoteForDate(d1))
+        val am = com.example.dayseed.data.AutoBackupManager
+        val day = 24L * 3600 * 1000
+        assertTrue(am.isDue(true, "content://x", null, 1000))
+        assertFalse(am.isDue(true, "content://x", 1000, 1000 + day - 1))
+        assertTrue(am.isDue(true, "content://x", 1000, 1000 + day))
+        assertFalse(am.isDue(false, "content://x", null, 1000))
+        assertFalse(am.isDue(true, "", null, 1000))
+        val names = (1..10).map { "dayseed-backup-2026-11-%02d.json".format(it) } + "holiday-photo.jpg"
+        assertEquals(listOf("dayseed-backup-2026-11-03.json", "dayseed-backup-2026-11-02.json", "dayseed-backup-2026-11-01.json"), am.namesToDelete(names))
         assertEquals("Good morning", greetingFor(BotanicalDaypart.MORNING, "  "))
     }
 
@@ -181,6 +196,9 @@ class FirstRunFlowTest {
         click(activity, "first_run_week_saturday")
         click(activity, "first_run_next_btn")                       // -> reminders
         assertNotNull(node(activity, "first_run_back_btn"))
+        click(activity, "first_run_next_btn")                       // -> safety copy
+        assertNotNull(node(activity, "auto_backup_controls"))
+        assertEquals("Off until a folder is chosen", "false", repo.getSettingString("auto_backup_enabled", "false"))
         click(activity, "first_run_next_btn")                       // -> tour 1
         click(activity, "first_run_next_btn")                       // -> tour 2
         click(activity, "first_run_next_btn")                       // -> tour 3

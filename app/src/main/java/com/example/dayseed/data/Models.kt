@@ -346,6 +346,10 @@ enum class ProgressBand(
         motivationQuote = "Let today's high tide inspire calm confidence, not pressure, tomorrow."
     );
 
+    /** One line to show: the two quotes alternate by day so the wording stays fresh but is steady within a day. */
+    fun quoteForDate(date: java.time.LocalDate): String =
+        if (date.dayOfYear % 2 == 0) motivationQuote else encouragementQuote
+
     val displayName: String get() = label
     val rangeLabel: String get() = shortBadge
 
