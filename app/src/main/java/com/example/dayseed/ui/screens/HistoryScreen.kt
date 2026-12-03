@@ -83,6 +83,7 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
     val journalDrafts by viewModel.journalDrafts.collectAsState()
     val habits by viewModel.habits.collectAsState()
     val searchQuery by viewModel.journalSearchQuery.collectAsState()
+    var showSearch by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val selectedMoodFilter by viewModel.journalSelectedMoodFilter.collectAsState()
     val selectedDate by viewModel.selectedHistoryDate.collectAsState()
 
@@ -118,7 +119,8 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
         journalEntries.groupingBy { it.localDate }.eachCount()
     }
 
-    val hasActiveFilters = searchQuery.isNotBlank() || !selectedMoodFilter.isNullOrBlank() || isDateFilterActive
+    // A mood only highlights days on the calendar (D-250); it does not filter the list, so it is not a "filter" here.
+    val hasActiveFilters = searchQuery.isNotBlank() || isDateFilterActive
 
     Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
@@ -128,11 +130,12 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
             .padding(horizontal = 16.dp)
             .testTag("journal_screen"),
         contentPadding = PaddingValues(top = 8.dp, bottom = 28.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item {
             val reflectionCountText = "${journalEntries.size} saved ${if (journalEntries.size == 1) "reflection" else "reflections"}"
             var overflowOpen by remember { mutableStateOf(false) }
+            val searchRevealed = showSearch
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -151,6 +154,15 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
                         text = reflectionCountText,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                IconButton(
+                    onClick = { showSearch = !showSearch; if (!showSearch) viewModel.setJournalSearchQuery("") },
+                    modifier = Modifier.size(48.dp).testTag("journal_search_toggle_btn")
+                ) {
+                    Icon(
+                        imageVector = if (searchRevealed) Icons.Default.Clear else Icons.Default.Search,
+                        contentDescription = if (searchRevealed) "Close search" else "Search journal"
                     )
                 }
                 Box {
@@ -197,9 +209,8 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
                                 )
                             },
                             label = {
-                                // Emoji only until chosen, so the whole mood range is scannable at a glance.
-                                val chosen = selectedMoodFilter.equals(mood.code, ignoreCase = true)
-                                Text(if (chosen) "${mood.symbol} ${mood.label}" else mood.symbol)
+                                // Always show the name next to the emoji so a new person can tell the moods apart.
+                                Text("${mood.symbol} ${mood.label}")
                             },
                             modifier = Modifier
                                 .semantics { contentDescription = "Filter by ${mood.label}" }
@@ -357,7 +368,7 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
         // Search Input + Mood Filter Chips
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(
+                if (showSearch || searchQuery.isNotEmpty()) OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { viewModel.setJournalSearchQuery(it) },
                     placeholder = { Text("Search your journal") },
@@ -391,10 +402,6 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
                     ) {
                         val filterSummary = buildList {
                             if (isDateFilterActive) add("Date: ${friendlyDate(selectedDate, referenceToday)}")
-                            if (!selectedMoodFilter.isNullOrBlank()) {
-                                val m = MoodCatalog.findByCode(selectedMoodFilter)
-                                add("Mood: ${m?.label ?: selectedMoodFilter}")
-                            }
                             if (searchQuery.isNotBlank()) add("Query: \"$searchQuery\"")
                         }.joinToString(" • ")
 

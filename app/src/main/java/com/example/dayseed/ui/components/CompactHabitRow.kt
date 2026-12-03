@@ -102,7 +102,11 @@ fun CompactHabitRow(
     val dot = runCatching { Color(habit.colorHex.toColorInt()) }.getOrDefault(scheme.primary)
 
     // One line of context under the name.
-    val streak = if (summary != null && (summary.currentCompletedStreak > 0 || summary.currentElapsedActiveSpan > 0)) {
+    // Streaks are featured on purpose, not everywhere: a row shows one only once it is worth noticing
+    // (3 days or 2 weeks). Smaller runs stay visible on the habit's own page and in the Grove.
+    val streakWorthShowing = summary != null &&
+        summary.currentCompletedStreak >= (if (summary.streakUnit == StreakUnit.WEEKS) 2 else 3)
+    val streak = if (summary != null && streakWorthShowing) {
         // Compound adjective, always singular ("12-day streak", "2-week streak").
         "${summary.currentCompletedStreak}-${if (summary.streakUnit == StreakUnit.WEEKS) "week" else "day"} streak"
     } else null
@@ -258,7 +262,7 @@ fun CompactHabitRow(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Rough week with ${habit.name}? Write a note about it, or adjust the habit whenever you like.",
+                        text = "Rough week? Write a note or adjust this habit.",
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onPrimaryContainer,
                         modifier = Modifier.weight(1f)

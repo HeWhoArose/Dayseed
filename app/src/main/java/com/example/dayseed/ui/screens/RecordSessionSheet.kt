@@ -433,7 +433,7 @@ fun RecordSessionSheet(
                     Spacer(modifier = Modifier.width(6.dp))
                     Column {
                         Text(
-                            text = if (existingEntry != null) "Edit amount" else if (isAddingNew) "Add a session" else "Record session",
+                            text = if (existingEntry != null) "Edit amount" else if (isAddingNew) "Add a session" else if (selectedDate == today) "Today's log" else "Log for ${selectedDate.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault())}, ${selectedDate.dayOfMonth} ${selectedDate.month.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault())}",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground

@@ -758,7 +758,7 @@ class ProgressiveDisclosureAndSmartHabitTest {
         assertNull("No session note field: notes go to the Journal", findNodeByTagOrNull(activity, "record_session_note_input"))
         assertNotNull(findNodeByTagOrNull(activity, "record_session_done_btn"))
         val initialTexts = collectAllRenderedTexts(activity)
-        assertTrue("Record session", initialTexts.any { it == "Record session" })
+        assertTrue("Today's log", initialTexts.any { it == "Today's log" })
         assertTrue("Summary shows today's total", initialTexts.any { it.contains("Total: 6 / 10 pages (60%)") })
         assertFalse("Never 16 / 10 on open", initialTexts.any { it.contains("16 / 10 pages") || it.contains("160%") })
         saveScreenshotPng(activity, "03_record_session_summary_and_entries.png", widthDp = 360, heightDp = 1080)
