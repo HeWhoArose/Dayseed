@@ -487,7 +487,7 @@ class UiUxRedesignVerificationTest {
         layoutAndIdle(settingsActivity, widthDp = 360, heightDp = 1800)
 
         val settingsTexts = collectAllTexts(settingsActivity)
-        assertTrue(settingsTexts.any { it == "Appearance & personalisation" })
+        assertTrue(settingsTexts.any { it == "Look and feel" })
         assertTrue(settingsTexts.any { it == "Habits & reminders" })
         assertTrue(settingsTexts.any { it == "Data, backup & journal" })
         assertTrue(settingsTexts.any { it == "Privacy & about" })
