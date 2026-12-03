@@ -308,16 +308,17 @@ fun InlineAppearanceSelector(
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun InlineWeekStartSelector(
     viewModel: DayseedViewModel,
     currentWeekStart: DayOfWeek,
     modifier: Modifier = Modifier
 ) {
-    Row(
+    // Wraps instead of squeezing a label ("Saturday") onto several lines on narrow or large-text screens.
+    androidx.compose.foundation.layout.FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         FilterChip(
             selected = currentWeekStart == DayOfWeek.MONDAY,
