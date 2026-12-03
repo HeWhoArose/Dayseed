@@ -686,3 +686,9 @@ The decision log and register now contain 243 unique decision IDs through D-249 
 | D-250 | Journal calendar always visible and compact; mood chips highlight days instead of filtering; Insights calendar replaced by a 14-day trends graph; Record session + adds a session; Today pen removed; Add a note renamed Journal about this; Grove tidied; motivational copy audited. Full record in `docs/09-DECISION-LOG.md` (D-250). Stage C/D NOT OPEN. |
 
 The decision log and register now contain 244 unique decision IDs through D-250 (gaps preserved).
+
+## D-251 — First-run flow, optional name, Saturday week start, tour (2026-12-03)
+
+| D-251 | First-run flow (optional name, appearance, week start Monday/Sunday/Saturday, reminders explained before the permission prompt, three-card tour reopenable from Settings); pre-launch audit recorded; release signing, application id and Auto Backup choice left open for the owner. Full record in `docs/09-DECISION-LOG.md` (D-251). Stage C/D NOT OPEN. |
+
+The decision log and register now contain 245 unique decision IDs through D-251 (gaps preserved).

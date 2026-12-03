@@ -175,6 +175,11 @@ class DayseedViewModel @JvmOverloads constructor(
     private val _todayNotScheduledExpanded = MutableStateFlow(false)
     val todayNotScheduledExpanded: StateFlow<Boolean> = _todayNotScheduledExpanded.asStateFlow()
 
+    /** Which first-run step is showing; held here so it survives the screen being rebuilt. */
+    private val _firstRunStep = MutableStateFlow(0)
+    val firstRunStep: StateFlow<Int> = _firstRunStep.asStateFlow()
+    fun setFirstRunStep(step: Int) { _firstRunStep.value = step }
+
     private val _onboardingSetupExpanded = MutableStateFlow(false)
     val onboardingSetupExpanded: StateFlow<Boolean> = _onboardingSetupExpanded.asStateFlow()
 

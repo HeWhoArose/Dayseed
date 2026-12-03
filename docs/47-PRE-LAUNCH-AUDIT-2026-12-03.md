@@ -33,3 +33,6 @@ Three short skippable steps, then an optional tutorial, every answer editable la
 2. **Week starts on** Monday, Sunday or Saturday (default follows the device locale).
 3. **Reminders**: one line explaining why, then the system permission dialog on tap (not at launch). Decline is fine and the app says reminders are off.
 Then a three-card "How Dayseed works" (tap + to log, streaks grow your Grove, Journal for how it felt), skippable and reopenable from Settings > About. Auto Backup (D-126) is offered as a fourth optional line or via Settings with a reminder.
+
+## Status after implementation (D-251)
+Findings 1-5 and 7 are addressed in code (first-run flow, permission asked in context, Saturday, name, tour, 48dp targets in the new screens). Finding 6 (Auto Backup choice, D-126) and finding 8 (greeting wording) are **not** changed. R1-R3 (release signing, application id, shrinking) are **not** changed and remain owner decisions before any store release.

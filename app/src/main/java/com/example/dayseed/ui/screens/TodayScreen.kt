@@ -230,13 +230,9 @@ fun TodayScreen(
             PackageManager.PERMISSION_GRANTED
     }
     val currentWeekStartDay = remember(appSettings, today) {
-        val raw = appSettings["week_start"]?.valueText
-        if (raw.equals("SUNDAY", ignoreCase = true) || raw == "7") {
-            DayOfWeek.SUNDAY
-        } else {
-            DayOfWeek.MONDAY
-        }
+        com.example.dayseed.data.WeekBoundaryHelper.parseSetting(appSettings["week_start"]?.valueText)
     }
+    val greetingName = remember(appSettings) { appSettings[DISPLAY_NAME_SETTING]?.valueText?.trim().orEmpty() }
 
     val onboardingCompleted = remember(appSettings, habits) {
         val v = appSettings["onboarding_completed"]?.valueText
@@ -312,10 +308,10 @@ fun TodayScreen(
                         viewModel.selectTab(NavTab.SETTINGS)
                     },
                     onToggleWeekStart = {
-                        val nextDay = if (currentWeekStartDay == DayOfWeek.MONDAY) {
-                            DayOfWeek.SUNDAY
-                        } else {
-                            DayOfWeek.MONDAY
+                        val nextDay = when (currentWeekStartDay) {
+                            DayOfWeek.MONDAY -> DayOfWeek.SUNDAY
+                            DayOfWeek.SUNDAY -> DayOfWeek.SATURDAY
+                            else -> DayOfWeek.MONDAY
                         }
                         viewModel.repository.setSettingSync("week_start", "ENUM", nextDay.name)
                     },
@@ -329,7 +325,7 @@ fun TodayScreen(
                         viewModel.repository.setSettingSync("onboarding_completed", "BOOL", "true")
                     },
                     dateLabel = today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d")),
-                    greeting = greetingFor(daypart),
+                    greeting = greetingFor(daypart, greetingName),
                     showColdLaunchTag = !hasShownColdLaunchScene,
                     onUndo = if (activeUndoToken != null) {
                         { viewModel.triggerUndo() }
@@ -382,7 +378,7 @@ fun TodayScreen(
                     ) {
                         TodayHeaderText(
                             dateLabel = today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d")),
-                            greeting = greetingFor(daypart),
+                            greeting = greetingFor(daypart, greetingName),
                             modifier = Modifier.weight(1f)
                         )
                         if (showCornerArtwork) {
@@ -1047,7 +1043,7 @@ private fun FirstUseWelcomeCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Week starts: ${if (currentWeekStartDay == DayOfWeek.MONDAY) "Monday" else "Sunday"} (tap to switch)",
+                                text = "Week starts: ${currentWeekStartDay.name.lowercase().replaceFirstChar { it.uppercase() }} (tap to switch)",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier

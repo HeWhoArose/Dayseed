@@ -65,7 +65,12 @@ fun resolveDayseedArtworkBlend(
  * Period wording stays a clock concept; it never implies a fixed duration ("month"-style
  * duration rules do not apply here).
  */
-fun greetingFor(daypart: BotanicalDaypart): String = when (daypart) {
+fun greetingFor(daypart: BotanicalDaypart, name: String = ""): String {
+    val base = greetingBase(daypart)
+    return if (name.isBlank()) base else "$base, ${name.trim()}"
+}
+
+private fun greetingBase(daypart: BotanicalDaypart): String = when (daypart) {
     BotanicalDaypart.MORNING -> "Good morning"
     BotanicalDaypart.DAY -> "Good afternoon"
     BotanicalDaypart.EVENING -> "Good evening"

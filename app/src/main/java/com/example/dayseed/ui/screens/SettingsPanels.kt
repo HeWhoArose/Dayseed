@@ -113,7 +113,7 @@ import java.time.DayOfWeek
  * quick preferences and unifying Journal Export + Portable Backup into a cohesive Data sub-screen.
  */
 enum class SettingsSheet {
-    APPEARANCE, WEEK_START, REMINDERS, PRIVACY, REMOVED_HABITS, ABOUT
+    APPEARANCE, WEEK_START, REMINDERS, PRIVACY, REMOVED_HABITS, ABOUT, NAME, TOUR
 }
 
 enum class DataSubScreenSection {
@@ -330,6 +330,12 @@ fun InlineWeekStartSelector(
             onClick = { viewModel.setWeekStart(DayOfWeek.SUNDAY) },
             label = { Text("Sunday") },
             modifier = Modifier.testTag("week_start_sunday_chip")
+        )
+        FilterChip(
+            selected = currentWeekStart == DayOfWeek.SATURDAY,
+            onClick = { viewModel.setWeekStart(DayOfWeek.SATURDAY) },
+            label = { Text("Saturday") },
+            modifier = Modifier.testTag("week_start_saturday_chip")
         )
     }
 }
@@ -855,6 +861,40 @@ fun RemovedHabitsPanel(
             dismissButton = {
                 TextButton(onClick = { pendingDelete = null }) { Text("Cancel") }
             }
+        )
+    }
+    Spacer(modifier = Modifier.height(20.dp))
+}
+
+@Composable
+fun NamePanel(viewModel: DayseedViewModel, currentName: String, onDone: () -> Unit) {
+    var text by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(currentName) }
+    PanelTitle("Your name", "Used only for the greeting on Today. It stays on this device and is included in full backups, never in the readable journal export.")
+    Spacer(modifier = Modifier.height(12.dp))
+    androidx.compose.material3.OutlinedTextField(
+        value = text,
+        onValueChange = { text = it.take(DISPLAY_NAME_MAX_LENGTH) },
+        label = { Text("Name (optional)") },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("settings_name_input")
+    )
+    Spacer(modifier = Modifier.height(12.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        com.example.dayseed.ui.components.DayseedPrimaryButton(
+            text = "Save",
+            onClick = {
+                viewModel.repository.setSettingSync(DISPLAY_NAME_SETTING, "STRING", cleanDisplayName(text))
+                onDone()
+            },
+            modifier = Modifier.testTag("settings_name_save_btn")
+        )
+        com.example.dayseed.ui.components.DayseedSecondaryButton(
+            text = "Remove",
+            onClick = {
+                viewModel.repository.setSettingSync(DISPLAY_NAME_SETTING, "STRING", "")
+                onDone()
+            },
+            modifier = Modifier.testTag("settings_name_remove_btn")
         )
     }
     Spacer(modifier = Modifier.height(20.dp))

@@ -1346,6 +1346,13 @@ object DailyPrompts {
 }
 
 object WeekBoundaryHelper {
+    /** Reads the saved `week_start` value (name or ISO number); anything unknown means Monday. */
+    fun parseSetting(raw: String?): DayOfWeek = when (raw?.trim()?.uppercase()) {
+        "SUNDAY", "7" -> DayOfWeek.SUNDAY
+        "SATURDAY", "6" -> DayOfWeek.SATURDAY
+        else -> DayOfWeek.MONDAY
+    }
+
     fun weekBounds(date: LocalDate, weekStart: DayOfWeek): Pair<LocalDate, LocalDate> {
         val diff = Math.floorMod(date.dayOfWeek.value - weekStart.value, 7)
         val start = date.minusDays(diff.toLong())

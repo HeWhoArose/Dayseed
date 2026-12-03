@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.Palette
@@ -102,12 +103,9 @@ fun SettingsScreen(
     val currentThemeMode = remember(appSettings) {
         ThemeModeOption.fromSetting(appSettings["theme_mode"]?.valueText)
     }
+    val displayName = remember(appSettings) { appSettings[DISPLAY_NAME_SETTING]?.valueText?.trim().orEmpty() }
     val currentWeekStart = remember(appSettings) {
-        if (appSettings["week_start"]?.valueText?.equals("SUNDAY", ignoreCase = true) == true) {
-            DayOfWeek.SUNDAY
-        } else {
-            DayOfWeek.MONDAY
-        }
+        com.example.dayseed.data.WeekBoundaryHelper.parseSetting(appSettings["week_start"]?.valueText)
     }
     val appReducedMotionSetting = remember(appSettings) {
         appSettings["reduced_motion_enabled"]?.valueText.equals("true", ignoreCase = true)
@@ -184,6 +182,15 @@ fun SettingsScreen(
             }
             item {
                 SettingsGroupCard {
+                    SettingsRow(
+                        label = "Your name",
+                        summary = displayName.ifBlank { "Not set · used in your greeting" },
+                        icon = Icons.Default.Person,
+                        showChevron = true,
+                        onClick = { activeSheet = SettingsSheet.NAME },
+                        testTag = "settings_row_name"
+                    )
+                    SettingsRowDivider()
                     SettingsRow(
                         label = "Appearance",
                         summary = currentThemeMode.label +
@@ -336,6 +343,14 @@ fun SettingsScreen(
                     )
                     SettingsRowDivider()
                     SettingsRow(
+                        label = "How Dayseed works",
+                        summary = "A quick tour of logging, the Grove and the Journal",
+                        icon = Icons.Default.Info,
+                        onClick = { activeSheet = SettingsSheet.TOUR },
+                        testTag = "settings_row_tour"
+                    )
+                    SettingsRowDivider()
+                    SettingsRow(
                         label = "About Dayseed",
                         summary = "Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · Your progress is more than your streak",
                         icon = Icons.Default.Info,
@@ -403,6 +418,8 @@ fun SettingsScreen(
                     SettingsSheet.REMOVED_HABITS ->
                         RemovedHabitsPanel(viewModel, inactiveHabits)
                     SettingsSheet.ABOUT -> AboutPanel()
+                    SettingsSheet.NAME -> NamePanel(viewModel, displayName) { activeSheet = null }
+                    SettingsSheet.TOUR -> HowDayseedWorksPanel()
                 }
             }
         }

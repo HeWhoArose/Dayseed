@@ -6051,6 +6051,7 @@ class DayseedRepository(
                     val v = c.getString(0).trim()
                     weekStartIso = when {
                         v.equals("SUNDAY", ignoreCase = true) || v == "7" -> 7
+                        v.equals("SATURDAY", ignoreCase = true) -> 6
                         v.toIntOrNull() in 1..7 -> v.toInt()
                         else -> 1
                     }

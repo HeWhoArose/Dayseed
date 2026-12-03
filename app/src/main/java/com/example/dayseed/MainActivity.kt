@@ -1,5 +1,7 @@
 package com.example.dayseed
 
+import com.example.dayseed.ui.screens.FIRST_RUN_DONE_SETTING
+import com.example.dayseed.ui.screens.FirstRunFlow
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -93,7 +95,8 @@ class MainActivity : ComponentActivity() {
             ) {
                 DayseedApp(
                     viewModel = viewModel,
-                    liveLocalTime = liveLocalTime
+                    liveLocalTime = liveLocalTime,
+                    showFirstRunFlow = true
                 )
             }
         }
@@ -108,7 +111,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DayseedApp(
     viewModel: DayseedViewModel,
-    liveLocalTime: LocalTime = viewModel.repository.clock.nowLocalTime()
+    liveLocalTime: LocalTime = viewModel.repository.clock.nowLocalTime(),
+    showFirstRunFlow: Boolean = false
 ) {
     val selectedTab by viewModel.selectedTab.collectAsState()
     val currentSecondaryRoute by viewModel.currentSecondaryRoute.collectAsState()
@@ -149,7 +153,11 @@ fun DayseedApp(
                 styleContext, android.Manifest.permission.POST_NOTIFICATIONS
             ) == android.content.pm.PackageManager.PERMISSION_GRANTED
             val alreadyAsked = viewModel.repository.getSettingString("notification_permission_asked", "false") == "true"
-            if (!granted && !alreadyAsked) {
+            // A brand-new install asks inside the first-run flow instead, with an explanation first.
+            val firstRunPending = viewModel.repository.getSettingString(FIRST_RUN_DONE_SETTING, "false") != "true" &&
+                viewModel.habits.value.isEmpty() &&
+                viewModel.repository.getSettingString("onboarding_completed", "false") != "true"
+            if (!granted && !alreadyAsked && !(showFirstRunFlow && firstRunPending)) {
                 viewModel.repository.setSetting("notification_permission_asked", "ENUM", "true")
                 notificationPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
             }
@@ -184,6 +192,27 @@ fun DayseedApp(
     }
 
     val isImeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+
+    val firstRunDone = appSettings[FIRST_RUN_DONE_SETTING]?.valueText.equals("true", ignoreCase = true)
+    val onboardingDone = appSettings["onboarding_completed"]?.valueText.equals("true", ignoreCase = true)
+    if (showFirstRunFlow && !firstRunDone && !onboardingDone && habits.isEmpty()) {
+        FirstRunFlow(
+            viewModel = viewModel,
+            currentThemeMode = themeMode,
+            onRestoreBackup = {
+                viewModel.repository.setSettingSync(FIRST_RUN_DONE_SETTING, "BOOL", "true")
+                viewModel.markColdLaunchSceneShown()
+                viewModel.selectTab(NavTab.SETTINGS)
+            },
+            onFinished = { startHabit ->
+                viewModel.repository.setSettingSync(FIRST_RUN_DONE_SETTING, "BOOL", "true")
+                viewModel.repository.setSettingSync("onboarding_completed", "BOOL", "true")
+                viewModel.markColdLaunchSceneShown()
+                if (startHabit) viewModel.openCreateEditHabit(null)
+            }
+        )
+        return
+    }
 
     CompositionLocalProvider(LocalDayseedLiveTime provides liveLocalTime) {
         Scaffold(
