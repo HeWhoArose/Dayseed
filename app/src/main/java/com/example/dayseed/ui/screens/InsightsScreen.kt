@@ -275,7 +275,7 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
                     val weeklySub = if (growthMetrics.flexibleWeeklyInProgressCount > 0) {
                         "${growthMetrics.flexibleWeeklyInProgressCount} week in progress"
                     } else {
-                        "Completed weekly targets"
+                        "Finished weeks"
                     }
 
                     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
@@ -286,44 +286,44 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 OverviewStatBox(
-                                    label = "Habit-Active Dates",
+                                    label = "Days with progress",
                                     value = growthMetrics.habitActiveDatesCount.toString(),
-                                    subtitle = "Dates with habit logs",
+                                    subtitle = "Days you logged a habit",
                                     testTag = "overview_habit_active_dates",
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 OverviewStatBox(
-                                    label = "Journal Reflections",
+                                    label = "Journal notes",
                                     value = growthMetrics.journalEntriesCount.toString(),
                                     subtitle = "${growthMetrics.journalActiveDatesCount} journal dates",
                                     testTag = "overview_journal_entries_count",
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 OverviewStatBox(
-                                    label = "Daily Targets Met",
+                                    label = "Daily goals met",
                                     value = dailyRateText,
-                                    subtitle = "Scheduled daily opportunities",
+                                    subtitle = "Out of days you planned",
                                     testTag = "overview_daily_opportunities_met",
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 OverviewStatBox(
-                                    label = "Weekly Targets Met",
+                                    label = "Weekly goals met",
                                     value = weeklyRateText,
                                     subtitle = weeklySub,
                                     testTag = "overview_weekly_opportunities_met",
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 OverviewStatBox(
-                                    label = "Unique Habits Met",
+                                    label = "Habits on target",
                                     value = growthMetrics.uniqueHabitsCompletedCount.toString(),
-                                    subtitle = "Distinct habits achieving target",
+                                    subtitle = "Different habits that hit a goal",
                                     testTag = "overview_unique_habits_completed",
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 OverviewStatBox(
-                                    label = "Planned Rest Days",
+                                    label = "Rest days",
                                     value = growthMetrics.plannedRestCount.toString(),
-                                    subtitle = "Honest rest exceptions",
+                                    subtitle = "Days you planned to rest",
                                     testTag = "overview_planned_rest_count",
                                     modifier = Modifier.fillMaxWidth()
                                 )
@@ -340,16 +340,16 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     OverviewStatBox(
-                                        label = "Habit-Active Dates",
+                                        label = "Days with progress",
                                         value = growthMetrics.habitActiveDatesCount.toString(),
-                                        subtitle = "Dates with habit logs",
+                                        subtitle = "Days you logged a habit",
                                         testTag = "overview_habit_active_dates",
                                         modifier = Modifier
                                             .weight(1f)
                                             .fillMaxHeight()
                                     )
                                     OverviewStatBox(
-                                        label = "Journal Reflections",
+                                        label = "Journal notes",
                                         value = growthMetrics.journalEntriesCount.toString(),
                                         subtitle = "${growthMetrics.journalActiveDatesCount} journal dates",
                                         testTag = "overview_journal_entries_count",
@@ -366,16 +366,16 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     OverviewStatBox(
-                                        label = "Daily Targets Met",
+                                        label = "Daily goals met",
                                         value = dailyRateText,
-                                        subtitle = "Scheduled daily opportunities",
+                                        subtitle = "Out of days you planned",
                                         testTag = "overview_daily_opportunities_met",
                                         modifier = Modifier
                                             .weight(1f)
                                             .fillMaxHeight()
                                     )
                                     OverviewStatBox(
-                                        label = "Weekly Targets Met",
+                                        label = "Weekly goals met",
                                         value = weeklyRateText,
                                         subtitle = weeklySub,
                                         testTag = "overview_weekly_opportunities_met",
@@ -392,18 +392,18 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     OverviewStatBox(
-                                        label = "Unique Habits Met",
+                                        label = "Habits on target",
                                         value = growthMetrics.uniqueHabitsCompletedCount.toString(),
-                                        subtitle = "Distinct habits achieving target",
+                                        subtitle = "Different habits that hit a goal",
                                         testTag = "overview_unique_habits_completed",
                                         modifier = Modifier
                                             .weight(1f)
                                             .fillMaxHeight()
                                     )
                                     OverviewStatBox(
-                                        label = "Planned Rest Days",
+                                        label = "Rest days",
                                         value = growthMetrics.plannedRestCount.toString(),
-                                        subtitle = "Honest rest exceptions",
+                                        subtitle = "Days you planned to rest",
                                         testTag = "overview_planned_rest_count",
                                         modifier = Modifier
                                             .weight(1f)
@@ -422,13 +422,13 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "Numeric/Duration Sessions: ${growthMetrics.numericDurationSessionsCount}",
+                            text = "Amounts and timed sessions logged: ${growthMetrics.numericDurationSessionsCount}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.testTag("overview_numeric_sessions_count")
                         )
                         Text(
-                            text = "Check-in Outcomes: ${growthMetrics.completionOutcomesCount}",
+                            text = "Check-ins recorded: ${growthMetrics.completionOutcomesCount}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.testTag("overview_completion_outcomes_count")
@@ -493,8 +493,8 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
                     (growthMetrics.weeklyProgressBandCounts[ProgressBand.HUGE] ?: 0)
 
                 DayseedExpandableCard(
-                    title = "Detailed Progress Bands",
-                    summary = "$goalMetOrAbove goal-met periods across all 7 bands",
+                    title = "Progress levels",
+                    summary = "$goalMetOrAbove days or weeks at goal or above",
                     expanded = progressBandsExpanded,
                     onToggle = { progressBandsExpanded = !progressBandsExpanded },
                     toggleTestTag = "insights_toggle_progress_bands",

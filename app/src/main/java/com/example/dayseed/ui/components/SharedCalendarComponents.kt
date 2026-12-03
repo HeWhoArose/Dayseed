@@ -258,7 +258,7 @@ fun SharedMonthCalendar(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(if (journalMode) 8.dp else 16.dp),
-            verticalArrangement = Arrangement.spacedBy(if (journalMode) 6.dp else 12.dp)
+            verticalArrangement = Arrangement.spacedBy(if (journalMode) 4.dp else 12.dp)
         ) {
             // Month navigation header
             Row(
@@ -384,7 +384,7 @@ fun SharedMonthCalendar(
                             Spacer(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(if (journalMode) 44.dp else 54.dp)
+                                    .height(if (journalMode) 40.dp else 54.dp)
                             )
                         } else {
                             val date = displayedMonth.atDay(dayOfMonth)
@@ -465,7 +465,7 @@ fun SharedMonthCalendar(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .defaultMinSize(minWidth = if (journalMode) 36.dp else 44.dp, minHeight = if (journalMode) 44.dp else 54.dp)
+                                    .defaultMinSize(minWidth = if (journalMode) 36.dp else 44.dp, minHeight = if (journalMode) 40.dp else 54.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(bgColor)
                                     .border(

@@ -123,7 +123,7 @@ fun TodayLongestStreakIndicator(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "Longest Active Rhythm",
+                        text = "Longest current streak",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -209,8 +209,8 @@ fun HabitBranchCanvas(
     }
 
     val stateLabel = when (activeState) {
-        GroveTreeState.GROWING_TREE -> "Growing Tree (7+ active span days)"
-        GroveTreeState.SAPLING_ACTIVE -> "Active Sapling (1–6 active span days)"
+        GroveTreeState.GROWING_TREE -> "Growing tree (7+ days)"
+        GroveTreeState.SAPLING_ACTIVE -> "Sapling (1–6 days)"
         else -> if (groveRuns.isNotEmpty()) {
             "Dormant Grove (${groveRuns.size} preserved ${if (groveRuns.size == 1) "tree" else "trees"})"
         } else {

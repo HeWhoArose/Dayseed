@@ -292,6 +292,7 @@ fun TodayScreen(
             // Today list takes over, so a new user never feels stuck inside onboarding.
             if (activeHabits.isEmpty()) {
                 FirstUseScene(
+                    showSetupOption = !appSettings[FIRST_RUN_DONE_SETTING]?.valueText.equals("true", ignoreCase = true),
                     onboardingCompleted = onboardingCompleted,
                     showSetupChecklist = onboardingSetupExpanded,
                     onToggleSetupChecklist = {
@@ -835,6 +836,7 @@ private fun UndoBanner(
  */
 @Composable
 private fun FirstUseScene(
+    showSetupOption: Boolean,
     onboardingCompleted: Boolean,
     showSetupChecklist: Boolean,
     onToggleSetupChecklist: () -> Unit,
@@ -896,6 +898,7 @@ private fun FirstUseScene(
                 }
 
                 FirstUseWelcomeCard(
+                    showSetupOption = showSetupOption,
                     onboardingCompleted = onboardingCompleted,
                     showSetupChecklist = showSetupChecklist,
                     onToggleSetupChecklist = onToggleSetupChecklist,
@@ -915,6 +918,7 @@ private fun FirstUseScene(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FirstUseWelcomeCard(
+    showSetupOption: Boolean,
     onboardingCompleted: Boolean,
     showSetupChecklist: Boolean,
     onToggleSetupChecklist: () -> Unit,
@@ -985,7 +989,7 @@ private fun FirstUseWelcomeCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                TextButton(
+                if (showSetupOption) TextButton(
                     onClick = onToggleSetupChecklist,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
@@ -1025,7 +1029,7 @@ private fun FirstUseWelcomeCard(
                 modifier = Modifier.testTag("onboarding_reassurance_text")
             )
 
-            if (showSetupChecklist) {
+            if (showSetupChecklist && showSetupOption) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
