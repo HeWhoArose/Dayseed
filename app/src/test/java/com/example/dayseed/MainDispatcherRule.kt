@@ -39,11 +39,47 @@ class MainDispatcherRule(
     val dispatcher: TestDispatcher = UnconfinedTestDispatcher()
 ) : TestWatcher() {
     override fun starting(description: Description) {
-        Dispatchers.setMain(dispatcher)
+        resetStaleComposeDispatcherFlags()
+        // A previous test's background coroutine can touch Dispatchers.Main at the instant it is swapped,
+        // which throws "Dispatchers.Main is used concurrently with setting it". The window is tiny, so retry.
+        var attempt = 0
+        while (true) {
+            try {
+                Dispatchers.setMain(dispatcher)
+                return
+            } catch (e: IllegalStateException) {
+                if (++attempt >= 40) throw e
+                Thread.sleep(25)
+            }
+        }
+    }
+
+    /**
+     * Compose's process-wide AndroidUiDispatcher remembers "a dispatch is already scheduled" in two flags.
+     * Robolectric drops queued looper messages between tests, so a flag still true when a test starts is stale and
+     * would make every recomposition in that test (and the ones after it) silently never run, which showed up as a
+     * run of unrelated "node not found" failures. Clearing them at the start of each test contains that.
+     */
+    private fun resetStaleComposeDispatcherFlags() {
+        runCatching {
+            val cls = Class.forName("androidx.compose.ui.platform.AndroidUiDispatcher")
+            val companion = cls.getField("Companion").get(null)
+            val ctx = companion.javaClass.getMethod("getMain").invoke(companion) as kotlin.coroutines.CoroutineContext
+            val d = ctx[kotlin.coroutines.ContinuationInterceptor] ?: return
+            val lock = cls.getDeclaredField("lock").apply { isAccessible = true }.get(d)
+            synchronized(lock) {
+                for (name in listOf("scheduledTrampolineDispatch", "scheduledFrameDispatch")) {
+                    cls.getDeclaredField(name).apply { isAccessible = true }.setBoolean(d, false)
+                }
+            }
+        }
     }
 
     override fun finished(description: Description) {
-        Dispatchers.resetMain()
+        var attempt = 0
+        while (true) {
+            try { Dispatchers.resetMain(); break } catch (e: IllegalStateException) { if (++attempt >= 40) throw e; Thread.sleep(25) }
+        }
         drainComposeDispatcher()
     }
 
