@@ -50,6 +50,8 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -115,6 +117,8 @@ fun HabitsScreen(
         }
     }
 
+    var showSearch by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+
     Scaffold(
         modifier = modifier
             .fillMaxSize()
@@ -139,55 +143,43 @@ fun HabitsScreen(
                 .padding(innerPadding)
                 .testTag("habits_directory_list"),
             contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = com.example.dayseed.ui.components.DayseedSpacing.FabBottomClearance),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Header
+            // Header: title, Grove and search live on one line (the full-width search box only opens on demand)
             item {
-                // FlowRow: at large text the Living Grove button wraps below the title instead of
-                // squeezing the title/subtitle into a narrow column.
-                FlowRow(
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(
-                        modifier = Modifier.padding(end = 10.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        Text(
-                            text = "Your Habits",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.testTag("habits_header_title").dayseedHeading()
-                        )
-                        Text(
-                            text = "Build routines that grow with you.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    OutlinedButton(
+                    Text(
+                        text = "Your Habits",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.weight(1f).testTag("habits_header_title").dayseedHeading()
+                    )
+                    TextButton(
                         onClick = { viewModel.openLivingGrove(null) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("habits_open_grove_btn"),
-                        shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f))
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("habits_open_grove_btn")
+                    ) {
+                        Icon(imageVector = Icons.Default.Spa, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Grove", fontWeight = FontWeight.SemiBold)
+                    }
+                    IconButton(
+                        onClick = { showSearch = !showSearch; if (!showSearch) viewModel.setHabitsSearchQuery("") },
+                        modifier = Modifier.size(48.dp).testTag("habits_search_toggle_btn")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Spa,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
+                            imageVector = if (showSearch) Icons.Default.Close else Icons.Default.Search,
+                            contentDescription = if (showSearch) "Close search" else "Search habits"
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("Living Grove", fontWeight = FontWeight.Medium)
                     }
                 }
             }
 
             // Search Bar
-            item {
+            if (showSearch || searchQuery.isNotEmpty()) item {
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { viewModel.setHabitsSearchQuery(it) },
@@ -326,18 +318,13 @@ private fun HabitDirectoryCard(
     // Compound adjective, always singular ("12-day streak", "2-week streak"); matches the Today card.
     val streakUnitWord = if (summary?.streakUnit == StreakUnit.WEEKS) "week" else "day"
     val groveBadge = when (summary?.activeRun?.treeState) {
-        GroveTreeState.GROWING_TREE -> "🌳 Growing Tree"
-        GroveTreeState.SAPLING_ACTIVE -> "🌱 Active Sapling"
+        GroveTreeState.GROWING_TREE -> "🌳 Growing tree"
+        GroveTreeState.SAPLING_ACTIVE -> "🌱 Sapling"
         else -> if ((summary?.groveRuns?.size ?: 0) > 0) {
             "🍂 ${summary?.groveRuns?.size} Grove ${if (summary?.groveRuns?.size == 1) "tree" else "trees"}"
         } else {
-            "No Grove tree yet"
+            ""
         }
-    }
-    val lifetimeText = if (summary?.lifetimeGoalDays != null) {
-        "${summary.lifetimeActiveDays} / ${summary.lifetimeGoalDays} active days"
-    } else {
-        "${summary?.lifetimeActiveDays ?: 0} active days"
     }
 
     Card(
@@ -355,8 +342,8 @@ private fun HabitDirectoryCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -425,13 +412,6 @@ private fun HabitDirectoryCard(
                                     )
                                 }
                             }
-                        }
-                        if (habit.description.isNotBlank()) {
-                            Text(
-                                text = habit.description,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
                         }
                     }
                 }
@@ -570,28 +550,17 @@ private fun HabitDirectoryCard(
                 )
             }
 
-            // Streak, Grove & Lifetime Active Days Row (wraps instead of squeezing at large text)
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                val streakSummary = if ((summary?.currentCompletedStreak ?: 0) > 0) {
-                    "${summary?.currentCompletedStreak}-$streakUnitWord streak • $groveBadge"
-                } else {
-                    groveBadge
-                }
+            // Streak and tree on one quiet line (lifetime days live on the habit's own page).
+            val streakSummary = listOfNotNull(
+                if ((summary?.currentCompletedStreak ?: 0) >= 3) "${summary?.currentCompletedStreak}-$streakUnitWord streak" else null,
+                groveBadge.ifBlank { null }
+            ).joinToString(" · ")
+            if (streakSummary.isNotBlank()) {
                 Text(
                     text = streakSummary,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.testTag("habits_streak_${habit.habitId}")
-                )
-                Text(
-                    text = lifetimeText,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.testTag("habits_lifetime_${habit.habitId}")
+                    modifier = Modifier.padding(end = 10.dp).testTag("habits_streak_${habit.habitId}")
                 )
             }
         }

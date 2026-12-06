@@ -278,137 +278,50 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
                         "Finished weeks"
                     }
 
+                    // Tiles that would only say "0 / 0" or "0" are left out; an empty box is noise (Nielsen #8).
+                    data class StatTile(val label: String, val value: String, val subtitle: String, val tag: String)
+                    val tiles = buildList {
+                        add(StatTile("Days with progress", growthMetrics.habitActiveDatesCount.toString(), "Days you logged a habit", "overview_habit_active_dates"))
+                        add(StatTile("Journal notes", growthMetrics.journalEntriesCount.toString(), "${growthMetrics.journalActiveDatesCount} journal dates", "overview_journal_entries_count"))
+                        add(StatTile("Daily goals met", dailyRateText, "Out of days you planned", "overview_daily_opportunities_met"))
+                        if (growthMetrics.flexibleWeeklyOpportunitiesTotalCount > 0) {
+                            add(StatTile("Weekly goals met", weeklyRateText, weeklySub, "overview_weekly_opportunities_met"))
+                        }
+                        add(StatTile("Habits on target", growthMetrics.uniqueHabitsCompletedCount.toString(), "Different habits that hit a goal", "overview_unique_habits_completed"))
+                        if (growthMetrics.plannedRestCount > 0) {
+                            add(StatTile("Rest days", growthMetrics.plannedRestCount.toString(), "Days you planned to rest", "overview_planned_rest_count"))
+                        }
+                    }
+
                     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
                         val useSingleColumn = maxWidth < 220.dp
-                        if (useSingleColumn) {
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                OverviewStatBox(
-                                    label = "Days with progress",
-                                    value = growthMetrics.habitActiveDatesCount.toString(),
-                                    subtitle = "Days you logged a habit",
-                                    testTag = "overview_habit_active_dates",
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                OverviewStatBox(
-                                    label = "Journal notes",
-                                    value = growthMetrics.journalEntriesCount.toString(),
-                                    subtitle = "${growthMetrics.journalActiveDatesCount} journal dates",
-                                    testTag = "overview_journal_entries_count",
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                OverviewStatBox(
-                                    label = "Daily goals met",
-                                    value = dailyRateText,
-                                    subtitle = "Out of days you planned",
-                                    testTag = "overview_daily_opportunities_met",
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                OverviewStatBox(
-                                    label = "Weekly goals met",
-                                    value = weeklyRateText,
-                                    subtitle = weeklySub,
-                                    testTag = "overview_weekly_opportunities_met",
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                OverviewStatBox(
-                                    label = "Habits on target",
-                                    value = growthMetrics.uniqueHabitsCompletedCount.toString(),
-                                    subtitle = "Different habits that hit a goal",
-                                    testTag = "overview_unique_habits_completed",
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                OverviewStatBox(
-                                    label = "Rest days",
-                                    value = growthMetrics.plannedRestCount.toString(),
-                                    subtitle = "Days you planned to rest",
-                                    testTag = "overview_planned_rest_count",
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            }
-                        } else {
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(IntrinsicSize.Min),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            if (useSingleColumn) {
+                                tiles.forEach { t ->
                                     OverviewStatBox(
-                                        label = "Days with progress",
-                                        value = growthMetrics.habitActiveDatesCount.toString(),
-                                        subtitle = "Days you logged a habit",
-                                        testTag = "overview_habit_active_dates",
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                    )
-                                    OverviewStatBox(
-                                        label = "Journal notes",
-                                        value = growthMetrics.journalEntriesCount.toString(),
-                                        subtitle = "${growthMetrics.journalActiveDatesCount} journal dates",
-                                        testTag = "overview_journal_entries_count",
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
+                                        label = t.label, value = t.value, subtitle = t.subtitle, testTag = t.tag,
+                                        modifier = Modifier.fillMaxWidth()
                                     )
                                 }
-
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(IntrinsicSize.Min),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    OverviewStatBox(
-                                        label = "Daily goals met",
-                                        value = dailyRateText,
-                                        subtitle = "Out of days you planned",
-                                        testTag = "overview_daily_opportunities_met",
+                            } else {
+                                tiles.chunked(2).forEach { pair ->
+                                    Row(
                                         modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                    )
-                                    OverviewStatBox(
-                                        label = "Weekly goals met",
-                                        value = weeklyRateText,
-                                        subtitle = weeklySub,
-                                        testTag = "overview_weekly_opportunities_met",
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                    )
-                                }
-
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(IntrinsicSize.Min),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    OverviewStatBox(
-                                        label = "Habits on target",
-                                        value = growthMetrics.uniqueHabitsCompletedCount.toString(),
-                                        subtitle = "Different habits that hit a goal",
-                                        testTag = "overview_unique_habits_completed",
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                    )
-                                    OverviewStatBox(
-                                        label = "Rest days",
-                                        value = growthMetrics.plannedRestCount.toString(),
-                                        subtitle = "Days you planned to rest",
-                                        testTag = "overview_planned_rest_count",
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                    )
+                                            .fillMaxWidth()
+                                            .height(IntrinsicSize.Min),
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        pair.forEach { t ->
+                                            OverviewStatBox(
+                                                label = t.label, value = t.value, subtitle = t.subtitle, testTag = t.tag,
+                                                modifier = Modifier.weight(1f).fillMaxHeight()
+                                            )
+                                        }
+                                        if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
+                                    }
                                 }
                             }
                         }
@@ -416,24 +329,12 @@ fun InsightsScreen(viewModel: DayseedViewModel, initialMode: Int = 0) {
 
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = "Amounts and timed sessions logged: ${growthMetrics.numericDurationSessionsCount}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag("overview_numeric_sessions_count")
-                        )
-                        Text(
-                            text = "Check-ins recorded: ${growthMetrics.completionOutcomesCount}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag("overview_completion_outcomes_count")
-                        )
-                    }
+                    Text(
+                        text = "${growthMetrics.numericDurationSessionsCount} amounts and timed sessions and ${growthMetrics.completionOutcomesCount} check-ins recorded.",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.testTag("overview_numeric_sessions_count")
+                    )
                 }
             }
         }

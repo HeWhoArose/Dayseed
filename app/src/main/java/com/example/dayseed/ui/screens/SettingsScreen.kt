@@ -207,7 +207,7 @@ fun SettingsScreen(
                         summary = "Insights & weekly goals begin on ${SettingsSupport.weekStartSummary(currentWeekStart)}",
                         icon = Icons.Default.Today,
                         showChevron = false,
-                        onClick = { activeSheet = SettingsSheet.WEEK_START },
+                        onClick = null,
                         testTag = "settings_row_week_start"
                     )
                     Row(

@@ -51,6 +51,7 @@ import com.example.dayseed.DayseedViewModel
 import com.example.dayseed.data.DayDetailHabitItem
 import com.example.dayseed.data.DayRecordState
 import com.example.dayseed.data.HonestCalendarDateState
+import com.example.dayseed.data.ProgressBand
 import com.example.dayseed.data.JournalDraft
 import com.example.dayseed.data.JournalEntry
 import com.example.dayseed.data.MoodCatalog
@@ -454,7 +455,9 @@ private fun DayDetailHabitCard(
                         "${item.totalUnits} / ${item.targetUnits} ${UnitFormatter.cleanUnitCode(rawUnitLabel)}"
                     }
                     Text(
-                        text = "$ratioText • ${item.progressBand.displayName} (${item.progressBand.rangeLabel})",
+                        // The state line above already says "Done" when the goal is met; do not say it twice.
+                        text = if (item.progressBand == ProgressBand.GOAL_MET && item.honestState == HonestCalendarDateState.COMPLETED_TARGET_MET) ratioText
+                        else "$ratioText • ${item.progressBand.displayName}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.testTag("day_detail_habit_band_${item.habit.habitId}")

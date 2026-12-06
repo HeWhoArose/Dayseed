@@ -418,12 +418,6 @@ fun TodayScreen(
                             } else {
                                 0f
                             }
-                            val encouragingLine = when {
-                                tendedToday >= totalScheduled -> "All scheduled habits tended today."
-                                tendedToday > 0 -> "Steady momentum — one step at a time."
-                                else -> "Ready when you are — start small."
-                            }
-
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -441,24 +435,27 @@ fun TodayScreen(
                                         .padding(horizontal = 14.dp, vertical = 8.dp),
                                     verticalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
-                                    FlowRow(
+                                    Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                                        verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = "Today's progress",
+                                            text = if (tendedToday >= totalScheduled) "All $totalScheduled done today" else "$tendedToday of $totalScheduled done today",
                                             style = MaterialTheme.typography.titleSmall,
                                             fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.weight(1f).testTag("today_progress_ratio_text")
                                         )
-                                        Text(
-                                            text = "$tendedToday of $totalScheduled completed",
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.testTag("today_progress_ratio_text")
-                                        )
+                                        TextButton(
+                                            onClick = {
+                                                viewModel.markColdLaunchSceneShown()
+                                                viewModel.selectTab(NavTab.INSIGHTS)
+                                            },
+                                            modifier = Modifier
+                                                .heightIn(min = 48.dp)
+                                                .testTag("today_weekly_calendar_strip_full_calendar_btn")
+                                        ) { Text("Full calendar ›", style = MaterialTheme.typography.labelLarge) }
                                     }
                                     LinearProgressIndicator(
                                         progress = { progressFraction },
@@ -469,14 +466,6 @@ fun TodayScreen(
                                         color = MaterialTheme.colorScheme.primary,
                                         trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
                                     )
-                                    Text(
-                                        text = encouragingLine,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                                     CompactWeeklyCalendarStrip(
                                         referenceToday = today,
                                         selectedDate = today,

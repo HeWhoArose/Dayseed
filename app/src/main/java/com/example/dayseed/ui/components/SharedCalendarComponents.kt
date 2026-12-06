@@ -92,7 +92,8 @@ fun CompactWeeklyCalendarStrip(
                 .padding(horizontal = if (embedded) 0.dp else 12.dp, vertical = if (embedded) 0.dp else 8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Row(
+            // Embedded in the Today card, the card's own title row carries the "Full calendar" link instead.
+            if (!embedded) Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -235,7 +236,9 @@ fun SharedMonthCalendar(
     /** Journal use (D-250): smaller cells, mood and journal marks only (no habit marks or legend). */
     journalMode: Boolean = false,
     /** When set, days whose entries carry this primary mood are highlighted with a larger emoji. */
-    highlightMoodCode: String? = null
+    highlightMoodCode: String? = null,
+    /** When set, only the week containing this date is shown (Journal's collapsed view). */
+    onlyWeekOf: LocalDate? = null
 ) {
     val monthFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault())
     val orderedWeekdays = (0..6).map { offset ->
@@ -372,7 +375,11 @@ fun SharedMonthCalendar(
             val totalCells = leadingEmptyCells + daysInMonth
             val rowsCount = (totalCells + 6) / 7
 
+            val onlyRow = onlyWeekOf?.let { d ->
+                if (YearMonth.from(d) == displayedMonth) (leadingEmptyCells + d.dayOfMonth - 1) / 7 else 0
+            }
             for (rowIdx in 0 until rowsCount) {
+                if (onlyRow != null && rowIdx != onlyRow) continue
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)

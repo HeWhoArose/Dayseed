@@ -84,6 +84,9 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
     val habits by viewModel.habits.collectAsState()
     val searchQuery by viewModel.journalSearchQuery.collectAsState()
     var showSearch by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // The calendar opens as one week so the entries start on the first screen; "Show month" expands it (D-251 follow-up).
+    var monthExpanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var weekAnchorStr by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     val selectedMoodFilter by viewModel.journalSelectedMoodFilter.collectAsState()
     val selectedDate by viewModel.selectedHistoryDate.collectAsState()
 
@@ -97,6 +100,9 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
     var draftPendingDiscard by remember { mutableStateOf<JournalDraft?>(null) }
 
     val habitsById = remember(habits) { habits.associateBy { it.habitId } }
+    val weekAnchor = remember(weekAnchorStr, selectedDate) {
+        weekAnchorStr?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: selectedDate
+    }
     val monthStart = displayedMonth.atDay(1)
     val monthEnd = displayedMonth.atEndOfMonth()
     val habitsForMonth = remember(habits, displayedMonth) {
@@ -240,9 +246,16 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
                             viewModel.repository.evaluateHonestCalendarDateState(hId, d, referenceToday)
                         },
                         journalEntries = journalEntries,
-                        onPreviousMonth = { displayedMonthStr = displayedMonth.minusMonths(1).toString() },
-                        onNextMonth = { displayedMonthStr = displayedMonth.plusMonths(1).toString() },
+                        onPreviousMonth = {
+                            if (monthExpanded) displayedMonthStr = displayedMonth.minusMonths(1).toString()
+                            else { val a = weekAnchor.minusWeeks(1); weekAnchorStr = a.toString(); displayedMonthStr = YearMonth.from(a).toString() }
+                        },
+                        onNextMonth = {
+                            if (monthExpanded) displayedMonthStr = displayedMonth.plusMonths(1).toString()
+                            else { val a = weekAnchor.plusWeeks(1); weekAnchorStr = a.toString(); displayedMonthStr = YearMonth.from(a).toString() }
+                        },
                         onJumpToToday = {
+                            weekAnchorStr = referenceToday.toString()
                             displayedMonthStr = YearMonth.from(referenceToday).toString()
                             viewModel.selectHistoryDate(referenceToday)
                             isDateFilterActive = false
@@ -253,7 +266,8 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
                         },
                         testTagPrefix = "journal_date_jump",
                         journalMode = true,
-                        highlightMoodCode = selectedMoodFilter
+                        highlightMoodCode = selectedMoodFilter,
+                        onlyWeekOf = if (monthExpanded) null else weekAnchor
                     )
 
                     FlowRow(
@@ -261,6 +275,14 @@ fun HistoryScreen(viewModel: DayseedViewModel) {
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalArrangement = Arrangement.Center
                     ) {
+                        TextButton(
+                            onClick = { monthExpanded = !monthExpanded },
+                            modifier = Modifier
+                                .defaultMinSize(minHeight = 48.dp)
+                                .testTag("journal_calendar_month_toggle")
+                        ) {
+                            Text(if (monthExpanded) "Show week" else "Show month")
+                        }
                         TextButton(
                             onClick = { viewModel.openDayDetail(selectedDate) },
                             modifier = Modifier

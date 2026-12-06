@@ -1363,7 +1363,12 @@ class CanonicalUiAndBehaviourReconciliationTest {
                 "overview_planned_rest_count"
             )
 
-            for (statTag in statBoxTags) {
+            // Tiles that would only read "0 / 0" or "0" are hidden (D-251 follow-up), so check the ones that are shown.
+            val shownStatTags = statBoxTags.filter { runCatching { findNodeByTag(it) }.isSuccess }
+            assertTrue("Core overview tiles must always show", shownStatTags.containsAll(listOf(
+                "overview_habit_active_dates", "overview_journal_entries_count", "overview_daily_opportunities_met", "overview_unique_habits_completed"
+            )))
+            for (statTag in shownStatTags) {
                 val statNode = findNodeByTag(statTag)
                 val descendants = collectDescendantNodes(statNode)
                 var checkedAtLeastOneText = false
@@ -1391,6 +1396,7 @@ class CanonicalUiAndBehaviourReconciliationTest {
                 "overview_unique_habits_completed" to "overview_planned_rest_count"
             )
             for ((leftTag, rightTag) in rowPairs) {
+                if (leftTag !in shownStatTags || rightTag !in shownStatTags) continue
                 val leftBounds = findNodeByTag(leftTag).boundsInRoot
                 val rightBounds = findNodeByTag(rightTag).boundsInRoot
                 assertEquals(

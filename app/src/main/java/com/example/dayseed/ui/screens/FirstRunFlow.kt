@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -180,7 +181,7 @@ fun FirstRunFlow(
                             emblemSize = 64.dp, showMotto = false,
                             modifier = Modifier.fillMaxWidth()
                         )
-                        StepTitle("Welcome to Dayseed", "A calm, private place for your habits and moments. Everything stays on this phone.")
+                        StepTitle("Welcome", "Dayseed is a calm, private place for your habits and moments. Everything stays on this phone.")
                         OutlinedTextField(
                             value = nameText,
                             onValueChange = { nameText = it.take(DISPLAY_NAME_MAX_LENGTH) },
@@ -210,6 +211,7 @@ fun FirstRunFlow(
                         )
                         choices.forEach { (mode, caption) ->
                             ChoiceCard(
+                                leading = { ThemeSwatch(mode) },
                                 title = if (mode == ThemeModeOption.BOTANICAL_SYSTEM) "Time of day" else mode.label,
                                 caption = caption,
                                 selected = currentThemeMode == mode,
@@ -269,9 +271,7 @@ fun FirstRunFlow(
                     }
                     FirstRunStep.TOUR -> {
                         StepTitle("How Dayseed works", "Three things to know. You can read this again any time in Settings.")
-                        TourCard(Icons.Default.Add, "Tap + to log", "Once you have a habit, tap + on its row to mark it done or add an amount. Slipped? An Undo appears for a few seconds.")
-                        TourCard(Icons.Default.Eco, "Streaks grow your Grove", "Keep a habit going and a little tree grows. Rest days never punish you: your progress is more than your streak.")
-                        TourCard(Icons.Default.Book, "Note how it felt", "Add a short journal note with a mood from the Journal tab. Tap a mood there to see the days you felt it.")
+                        TourList()
                     }
                 }
                 Spacer(modifier = Modifier.height(4.dp))
@@ -317,9 +317,7 @@ fun FirstRunFlow(
 fun HowDayseedWorksPanel() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.testTag("how_dayseed_works_panel")) {
         Text("How Dayseed works", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.dayseedHeading())
-        TourCard(Icons.Default.Add, "Tap + to log", "Once you have a habit, tap + on its row to mark it done or add an amount. Slipped? An Undo appears for a few seconds.")
-        TourCard(Icons.Default.Eco, "Streaks grow your Grove", "Keep a habit going and a little tree grows. Rest days never punish you: your progress is more than your streak.")
-        TourCard(Icons.Default.Book, "Note how it felt", "Add a short journal note with a mood from the Journal tab. Tap a mood there to see the days you felt it.")
+        TourList()
         Spacer(modifier = Modifier.height(16.dp))
     }
 }
@@ -357,7 +355,7 @@ private fun StepDots(current: Int, total: Int, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun ChoiceCard(title: String, caption: String?, selected: Boolean, tag: String, onSelect: () -> Unit) {
+private fun ChoiceCard(title: String, caption: String?, selected: Boolean, tag: String, onSelect: () -> Unit, leading: (@Composable () -> Unit)? = null) {
     Card(
         shape = DayseedShapes.Card,
         colors = CardDefaults.cardColors(
@@ -376,6 +374,10 @@ private fun ChoiceCard(title: String, caption: String?, selected: Boolean, tag: 
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            if (leading != null) {
+                leading()
+                Spacer(modifier = Modifier.width(12.dp))
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 if (caption != null) {
@@ -389,21 +391,71 @@ private fun ChoiceCard(title: String, caption: String?, selected: Boolean, tag: 
     }
 }
 
+/** The three tour points in one compact card so they fit a small screen without scrolling. */
 @Composable
-private fun TourCard(icon: ImageVector, title: String, body: String) {
+private fun TourList() {
+    val items = listOf(
+        Triple(Icons.Default.Add, "Tap + to log", "Once you have a habit, tap + on its row to mark it done or add an amount. An Undo appears for a few seconds."),
+        Triple(Icons.Default.Eco, "Streaks grow your Grove", "Keep a habit going and a little tree grows. Rest days never punish you."),
+        Triple(Icons.Default.Book, "Note how it felt", "Add a short journal note with a mood from the Journal tab. Tap a mood there to see the days you felt it.")
+    )
     Card(
         shape = DayseedShapes.Card,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier.fillMaxWidth().testTag("tour_card")
     ) {
-        Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.dayseedHeading())
-            Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+            items.forEachIndexed { i, (icon, title, body) ->
+                Row(modifier = Modifier.padding(vertical = 12.dp), verticalAlignment = Alignment.Top) {
+                    Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column {
+                        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.dayseedHeading())
+                        Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (i < items.lastIndex) androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+            }
         }
     }
 }
+
+/** A small picture of what each appearance looks like, so the choice is seen and not only read. */
+@Composable
+private fun ThemeSwatch(mode: ThemeModeOption) {
+    val light = androidx.compose.ui.graphics.Color(0xFFF7F5EE)
+    val dark = androidx.compose.ui.graphics.Color(0xFF16201A)
+    val green = androidx.compose.ui.graphics.Color(0xFF286143)
+    val mint = androidx.compose.ui.graphics.Color(0xFF8FC9A3)
+    val sky = androidx.compose.ui.graphics.Color(0xFFDDEBE0)
+    val brush = when (mode) {
+        ThemeModeOption.LIGHT -> androidx.compose.ui.graphics.Brush.linearGradient(listOf(light, light))
+        ThemeModeOption.DARK -> androidx.compose.ui.graphics.Brush.linearGradient(listOf(dark, dark))
+        ThemeModeOption.SYSTEM -> androidx.compose.ui.graphics.Brush.linearGradient(0.5f to light, 0.5f to dark)
+        else -> androidx.compose.ui.graphics.Brush.linearGradient(listOf(sky, light, androidx.compose.ui.graphics.Color(0xFFE9DFC8), dark))
+    }
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+            .background(brush)
+            .androidx_border(),
+        contentAlignment = Alignment.BottomEnd
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(6.dp)
+                .size(14.dp)
+                .clip(CircleShape)
+                .background(if (mode == ThemeModeOption.DARK) mint else green)
+        )
+    }
+}
+
+private fun Modifier.androidx_border(): Modifier = this.then(
+    Modifier.border(1.dp, androidx.compose.ui.graphics.Color(0x33000000), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+)
 
 /** Switch, folder and status for automatic backup; shared by the first-run flow and Settings. */
 @Composable
