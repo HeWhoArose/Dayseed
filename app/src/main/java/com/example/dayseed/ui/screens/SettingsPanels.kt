@@ -933,7 +933,7 @@ fun AboutPanel() {
         modifier = Modifier.testTag("about_version_text")
     )
     Text(
-        text = "Build: ${BuildConfig.BUILD_TYPE} · Commit: ${BuildConfig.GIT_COMMIT_SHA}",
+        text = "Build: ${BuildConfig.BUILD_TYPE} · Commit: ${BuildConfig.GIT_COMMIT_SHA} · Built ${BuildConfig.BUILD_DATE}",
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.testTag("about_build_provenance_text")

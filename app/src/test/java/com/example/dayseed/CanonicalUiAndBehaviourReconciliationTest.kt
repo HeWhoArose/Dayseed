@@ -976,8 +976,8 @@ class CanonicalUiAndBehaviourReconciliationTest {
         vm.selectTab(NavTab.TODAY)
         assertTrue(vm.hasShownColdLaunchScene.value)
 
-        assertEquals(2, BuildConfig.VERSION_CODE)
-        assertEquals("1.0.1", BuildConfig.VERSION_NAME)
+        assertEquals(3, BuildConfig.VERSION_CODE)
+        assertEquals("1.1.0", BuildConfig.VERSION_NAME)
         assertEquals("com.aistudio.dayseed.wkqmfl", BuildConfig.APPLICATION_ID)
         assertTrue("GIT_COMMIT_SHA must be non-blank", BuildConfig.GIT_COMMIT_SHA.isNotBlank())
 

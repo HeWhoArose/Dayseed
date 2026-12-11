@@ -1,3 +1,5 @@
+import java.time.LocalDate
+
 import java.io.File
 
 plugins {
@@ -14,8 +16,8 @@ android {
         applicationId = "com.aistudio.dayseed.wkqmfl"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.1.0"
 
         val resolvedGitSha: String = providers.gradleProperty("dayseedGitSha")
             .orElse(providers.environmentVariable("DAYSEED_GIT_SHA"))
@@ -43,6 +45,8 @@ android {
             }.getOrDefault("unknown")
 
         buildConfigField("String", "GIT_COMMIT_SHA", "\"$resolvedGitSha\"")
+        // The day this build was made, shown in About so two builds of the same version can be told apart.
+        buildConfigField("String", "BUILD_DATE", "\"${LocalDate.now()}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
