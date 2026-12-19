@@ -692,3 +692,9 @@ The decision log and register now contain 244 unique decision IDs through D-250 
 | D-251 | First-run flow (optional name, appearance, week start Monday/Sunday/Saturday, reminders explained before the permission prompt, three-card tour reopenable from Settings); pre-launch audit recorded; release signing, application id and Auto Backup choice left open for the owner. Full record in `docs/09-DECISION-LOG.md` (D-251). Stage C/D NOT OPEN. |
 
 The decision log and register now contain 245 unique decision IDs through D-251 (gaps preserved).
+
+## D-252 — Evergrove brand migration (2026-12-19)
+
+| D-252 | Visible rebrand from Dayseed to Evergrove: Habit & Journal; technical identifiers, database, backup format and notification ids preserved; version 1.2.0 (4). Full record in `docs/09-DECISION-LOG.md` (D-252) and `docs/49-EVERGROVE-MIGRATION-INVENTORY-AND-REPORT.md`. Stage C/D NOT OPEN. |
+
+The decision log and register now contain 246 unique decision IDs through D-252 (gaps preserved).

@@ -35,3 +35,16 @@ Owner instruction (2026-12-19): rebrand the existing Android app from **Dayseed*
 
 ## Left for the owner
 Store listing submission, upload keystore, repository and AI Studio project rename, and whether to adopt a refreshed icon.
+
+## Phase 2 and 3: verification evidence (2026-12-19, UTC, JDK 21, Gradle 9.3.1, Robolectric sdk 34, Linux container; not a device)
+| Check | Command | Result |
+|---|---|---|
+| Unit tests | `./gradlew cleanTestDebugUnitTest :app:testDebugUnitTest`, three consecutive runs on `1f7a32a` | PASSED 3 of 3: 382 tests, 11 skipped (opt-in), 0 failures each |
+| Lint | `:app:lintDebug` | 0 errors, 28 warnings (library versions, two oversized vector icons) |
+| Debug build | `:app:assembleDebug` | PASSED, `app-debug.apk` 18.95 MB |
+| New regression tests | `EvergroveBrandMigrationTest` (5 tests) | PASSED: visible name; application id, database name and version, channel id preserved; backup marker and version unchanged and a backup restores into a fresh database; automatic-backup names and pruning across both prefixes; guard that no visible "Dayseed" string remains in app code |
+| Tests updated for new wording | four existing tests | now expect "Evergrove" |
+| Rendered screens | screenshot suite at 360dp, 320dp, 1.5x text, dark, all seven appearances at four times of day | Inspected Today, Your Habits, Habit Detail, Today's log, Journal, Insights, Settings, Living Grove, first-run flow and the theme sheet: no clipping, overlap or contrast regressions seen. The launcher icon is unchanged (checked from its PNG). No custom splash exists. The About sheet and the system launcher are dialogs or OS surfaces the harness cannot capture: NOT RUN |
+| Real device, TalkBack, real reminder, real update over an existing install | n/a | NOT RUN |
+
+Database and backup compatibility: schema version 4 and backup format 3 unchanged; backup round trip passed; a backup made before the rename uses the same markers and restores the same way (covered by the unchanged format plus the existing restore suite). Purchases: none exist in the app, so there is nothing to migrate or test.
