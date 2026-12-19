@@ -118,7 +118,7 @@ object BackupAndExportManager {
         val sorted = entries.sortedWith(compareByDescending<JournalEntry> { it.localDate }.thenByDescending { it.createdAtUtcMs })
         return when (format) {
             JournalExportFormat.MARKDOWN -> buildString {
-                append("# Dayseed Journal Archive\n\n")
+                append("# Evergrove Journal Archive\n\n")
                 for (entry in sorted) {
                     append("## ${entry.localDate}")
                     if (!entry.title.isNullOrBlank()) {

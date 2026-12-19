@@ -1,8 +1,10 @@
-# Dayseed
+# Evergrove: Habit & Journal
+
+> **Brand note (D-252, 2026-12-19):** the current brand is **Evergrove**. **Dayseed** is the former development identity. The name Dayseed is kept, on purpose, in technical identifiers (package `com.example.dayseed`, application id `com.aistudio.dayseed.wkqmfl`, database `dayseed.db`, backup markers, notification channel ids, the GitHub repository name) and throughout project history, so installed copies, saved data and backups keep working. See [`docs/49-EVERGROVE-MIGRATION-INVENTORY-AND-REPORT.md`](docs/49-EVERGROVE-MIGRATION-INVENTORY-AND-REPORT.md).
 
 **Your progress is more than your streak.**
 
-Dayseed is an Android-native, offline-first habit and micro-journal application built with Kotlin and Jetpack Compose. It is designed for people who want to build consistency without being shamed when life interrupts them.
+Evergrove (formerly Dayseed) is an Android-native, offline-first habit and micro-journal application built with Kotlin and Jetpack Compose. It is designed for people who want to build consistency without being shamed when life interrupts them.
 
 ## Owner-provided visual reference
 

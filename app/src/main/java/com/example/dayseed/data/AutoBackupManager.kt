@@ -19,9 +19,9 @@ object AutoBackupManager {
     const val KEY_LAST_STATUS = "auto_backup_last_status"
     const val INTERVAL_MS = 24L * 60 * 60 * 1000
     const val KEEP = 7
-    private val FILE_PATTERN = Regex("""dayseed-backup-\d{4}-\d{2}-\d{2}\.json""")
+    private val FILE_PATTERN = Regex("""(?:evergrove|dayseed)-backup-\d{4}-\d{2}-\d{2}\.json""")
 
-    fun fileNameFor(date: LocalDate): String = "dayseed-backup-$date.json"
+    fun fileNameFor(date: LocalDate): String = "evergrove-backup-$date.json"
 
     /** True when a backup should run now. */
     fun isDue(enabled: Boolean, folderUri: String?, lastMs: Long?, nowMs: Long): Boolean =
@@ -29,7 +29,8 @@ object AutoBackupManager {
 
     /** Names of our own backup files to delete so only the newest [keep] remain. Other files are never touched. */
     fun namesToDelete(existing: List<String>, keep: Int = KEEP): List<String> =
-        existing.filter { FILE_PATTERN.matches(it) }.sortedDescending().drop(keep)
+        // Sort by the date in the name, not the whole name, so files from both brand prefixes order correctly.
+        existing.filter { FILE_PATTERN.matches(it) }.sortedByDescending { it.substringAfter("-backup-") }.drop(keep)
 
     /** A short, readable folder label from the picker's address. */
     fun folderLabel(folderUri: String?): String {

@@ -33,7 +33,7 @@ internal object ReminderNotifier {
             .setColor(look.accent)
             .setColorized(false)
             .setLargeIcon(NotificationStyle.largeIcon(look))
-            .setSubText("Dayseed · ${look.greeting}")
+            .setSubText("Evergrove · ${look.greeting}")
             .setContentTitle(title)
             .setContentText(text)
             .setVibrate(VIBRATION)
@@ -54,7 +54,7 @@ internal object ReminderNotifier {
             "Gentle reminders",
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "Small nudges for habits and reflections, with Dayseed's own chime"
+            description = "Small nudges for habits and reflections, with Evergrove's own chime"
             setSound(
                 chime,
                 android.media.AudioAttributes.Builder()

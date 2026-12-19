@@ -965,7 +965,7 @@ class CanonicalUiAndBehaviourReconciliationTest {
         val repo = newRepository()
         val vm = newViewModel(repo)
 
-        assertEquals("Dayseed", DAYSEED_BRAND_NAME)
+        assertEquals("Evergrove", DAYSEED_BRAND_NAME)
         assertEquals("Your progress is more than your streak.", DAYSEED_OFFICIAL_MOTTO)
 
         assertFalse(vm.hasShownColdLaunchScene.value)
@@ -976,8 +976,8 @@ class CanonicalUiAndBehaviourReconciliationTest {
         vm.selectTab(NavTab.TODAY)
         assertTrue(vm.hasShownColdLaunchScene.value)
 
-        assertEquals(3, BuildConfig.VERSION_CODE)
-        assertEquals("1.1.0", BuildConfig.VERSION_NAME)
+        assertEquals(4, BuildConfig.VERSION_CODE)
+        assertEquals("1.2.0", BuildConfig.VERSION_NAME)
         assertEquals("com.aistudio.dayseed.wkqmfl", BuildConfig.APPLICATION_ID)
         assertTrue("GIT_COMMIT_SHA must be non-blank", BuildConfig.GIT_COMMIT_SHA.isNotBlank())
 

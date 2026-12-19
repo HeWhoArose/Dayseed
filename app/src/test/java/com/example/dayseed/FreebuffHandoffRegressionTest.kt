@@ -175,7 +175,7 @@ class FreebuffHandoffRegressionTest {
             isDuration = false
         )
         assertNotNull(problem)
-        assertTrue(problem!!.contains("larger than Dayseed can store"))
+        assertTrue(problem!!.contains("larger than Evergrove can store"))
 
         assertNull(
             UnitFormatter.describeTargetInputProblem(

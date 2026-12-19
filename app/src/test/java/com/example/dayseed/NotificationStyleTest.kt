@@ -21,7 +21,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.LocalTime
 
-/** Reminder notifications follow the chosen theme, greet by the time of day, and use Dayseed's own chime (D-245). */
+/** Reminder notifications follow the chosen theme, greet by the time of day, and use Evergrove's own chime (D-245). */
 @RunWith(RobolectricTestRunner::class)
 @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34])
@@ -72,7 +72,7 @@ class NotificationStyleTest {
         assertNotNull("themed large icon tile", posted.getLargeIcon())
         assertEquals(ReminderNotifier.CHANNEL_ID, posted.channelId)
         val greeting = posted.extras.getCharSequence(android.app.Notification.EXTRA_SUB_TEXT).toString()
-        assertTrue(greeting, greeting.startsWith("Dayseed · Good "))
+        assertTrue(greeting, greeting.startsWith("Evergrove · Good "))
         assertEquals(NotificationStyle.lookFor(ThemeModeOption.DARK, false, LocalTime.now()).accent, posted.color)
 
         // Changing the theme changes the next notification.

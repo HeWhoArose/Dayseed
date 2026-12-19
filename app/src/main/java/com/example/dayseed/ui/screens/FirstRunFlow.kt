@@ -181,7 +181,7 @@ fun FirstRunFlow(
                             emblemSize = 64.dp, showMotto = false,
                             modifier = Modifier.fillMaxWidth()
                         )
-                        StepTitle("Welcome", "Dayseed is a calm, private place for your habits and moments. Everything stays on this phone.")
+                        StepTitle("Welcome", "Evergrove is a calm, private place for your habits and moments. Everything stays on this phone.")
                         OutlinedTextField(
                             value = nameText,
                             onValueChange = { nameText = it.take(DISPLAY_NAME_MAX_LENGTH) },
@@ -202,7 +202,7 @@ fun FirstRunFlow(
                         ) { Text("Moving from another phone? Restore a backup") }
                     }
                     FirstRunStep.THEME -> {
-                        StepTitle("Choose your look", "Pick how Dayseed looks. It changes right away, and Settings has more options.")
+                        StepTitle("Choose your look", "Pick how Evergrove looks. It changes right away, and Settings has more options.")
                         val choices = listOf(
                             ThemeModeOption.BOTANICAL_SYSTEM to "Soft colours and artwork that follow the time of day. Recommended.",
                             ThemeModeOption.LIGHT to "Plain and bright.",
@@ -236,7 +236,7 @@ fun FirstRunFlow(
                         }
                     }
                     FirstRunStep.REMINDERS -> {
-                        StepTitle("Gentle reminders?", "Dayseed can nudge you about the habits you choose, at times you pick for each habit. Nothing is sent anywhere; it all happens on this phone.")
+                        StepTitle("Gentle reminders?", "Evergrove can nudge you about the habits you choose, at times you pick for each habit. Nothing is sent anywhere; it all happens on this phone.")
                         val granted = Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(
                             context, Manifest.permission.POST_NOTIFICATIONS
                         ) == PackageManager.PERMISSION_GRANTED
@@ -259,7 +259,7 @@ fun FirstRunFlow(
                         }
                     }
                     FirstRunStep.AUTO_BACKUP -> {
-                        StepTitle("Keep a safety copy?", "Dayseed can save a backup file into a folder you choose, about once a day, whenever you open the app. You can skip this and back up by hand later in Settings.")
+                        StepTitle("Keep a safety copy?", "Evergrove can save a backup file into a folder you choose, about once a day, whenever you open the app. You can skip this and back up by hand later in Settings.")
                         val settings by viewModel.appSettings.collectAsState()
                         AutoBackupControls(
                             viewModel = viewModel,
@@ -270,7 +270,7 @@ fun FirstRunFlow(
                         )
                     }
                     FirstRunStep.TOUR -> {
-                        StepTitle("How Dayseed works", "Three things to know. You can read this again any time in Settings.")
+                        StepTitle("How Evergrove works", "Three things to know. You can read this again any time in Settings.")
                         TourList()
                     }
                 }
@@ -316,7 +316,7 @@ fun FirstRunFlow(
 @Composable
 fun HowDayseedWorksPanel() {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.testTag("how_dayseed_works_panel")) {
-        Text("How Dayseed works", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.dayseedHeading())
+        Text("How Evergrove works", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.dayseedHeading())
         TourList()
         Spacer(modifier = Modifier.height(16.dp))
     }

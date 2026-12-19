@@ -368,15 +368,15 @@ object SettingsSupport {
         val trimmed = rawPayload.trim()
         if (trimmed.isEmpty()) return null
         if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) {
-            return "Doesn't look like a Dayseed backup file yet (expected JSON starting with '{')."
+            return "Doesn't look like an Evergrove backup file yet (expected JSON starting with '{')."
         }
         return when {
             trimmed.contains("\"dayseed_encrypted_backup_v1\"") ->
-                "Password-protected Dayseed backup detected. Enter its password on the previous screen before restoring."
+                "Password-protected Evergrove backup detected. Enter its password on the previous screen before restoring."
             trimmed.contains("\"habits\"") || trimmed.contains("\"journal_entries\"") || trimmed.contains("\"schema_version\"") ->
-                "Dayseed portable backup detected and ready to restore."
+                "Evergrove portable backup detected and ready to restore."
             else ->
-                "JSON detected, but Dayseed backup fields were not found."
+                "JSON detected, but Evergrove backup fields were not found."
         }
     }
 

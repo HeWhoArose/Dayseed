@@ -144,11 +144,11 @@ class DayseedSettingsValidationTest {
         assertNull(SettingsSupport.inspectBackupPayloadSummary("   "))
         assertTrue(
             SettingsSupport.inspectBackupPayloadSummary("not json")!!
-                .contains("Doesn't look like a Dayseed backup")
+                .contains("Doesn't look like an Evergrove backup")
         )
         assertTrue(
             SettingsSupport.inspectBackupPayloadSummary("""{"format":"dayseed_encrypted_backup_v1","ciphertext":"abc"}""")!!
-                .contains("Password-protected Dayseed backup detected")
+                .contains("Password-protected Evergrove backup detected")
         )
         assertTrue(
             SettingsSupport.inspectBackupPayloadSummary("""{"schema_version":1,"habits":[]}""")!!

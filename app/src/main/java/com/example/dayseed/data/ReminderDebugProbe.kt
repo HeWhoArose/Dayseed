@@ -70,13 +70,13 @@ internal object ReminderDebugProbe {
             preferenceOn = ReminderScheduler.isGlobalRemindersEnabled(repository)
             preferenceRead = true
         } catch (e: Exception) {
-            steps.add(Step("Dayseed reminder preference (report only)", false, "unreadable: ${e.message ?: "exception"}"))
+            steps.add(Step("Evergrove reminder preference (report only)", false, "unreadable: ${e.message ?: "exception"}"))
         } finally {
             try { repository?.dbHelper?.close() } catch (_: Exception) { }
         }
         steps.add(
             Step(
-                "Dayseed reminder preference (report only)",
+                "Evergrove reminder preference (report only)",
                 preferenceRead,
                 if (preferenceOn) "reminders_enabled = true" else
                     "reminders_enabled = false — reported without changing it; later gates decide"

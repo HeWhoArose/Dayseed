@@ -5,7 +5,7 @@
     android:viewportWidth="240"
     android:viewportHeight="240">
 
-    <!-- Single-Colour Monochrome Dayseed Symbol (#24352B) -->
+    <!-- Single-Colour Monochrome Evergrove Symbol (#24352B) -->
     <path
         android:fillColor="#24352B"
         android:pathData="M 50,172 C 47,169 51,164 56,167 C 78,184 98,192 120,192 C 142,192 162,184 184,167 C 189,164 193,169 190,172 C 168,195 145,206 120,206 C 95,206 72,195 50,172 Z" />

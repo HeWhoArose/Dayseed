@@ -315,7 +315,7 @@ object HabitNaturalLanguageParser {
 
             val ambiguity = when {
                 minutesExceedStorageLimit ->
-                    "$rawNumStr $rawUnitPhrase is longer than the largest target Dayseed can store ($targetMinutes min). Enter a smaller value."
+                    "$rawNumStr $rawUnitPhrase is longer than the largest target Evergrove can store ($targetMinutes min). Enter a smaller value."
                 hasMultipleNumbers -> "Multiple numbers found — using $targetMinutes min as the target."
                 minutesHasFraction -> "Converted $rawNumStr $rawUnitPhrase to $targetMinutes min."
                 else -> null
@@ -382,7 +382,7 @@ object HabitNaturalLanguageParser {
 
             val ambiguity = when {
                 exceedsStorageLimit ->
-                    "$rawNumStr $resolvedUnit is larger than the largest target Dayseed can store ($cleanAmountText $resolvedUnit). Enter a smaller value."
+                    "$rawNumStr $resolvedUnit is larger than the largest target Evergrove can store ($cleanAmountText $resolvedUnit). Enter a smaller value."
                 hasMultipleNumbers ->
                     "Multiple numbers detected — using $cleanAmountText $resolvedUnit as the target."
                 isKnownWholeCountable ->
@@ -421,7 +421,7 @@ object HabitNaturalLanguageParser {
             .coerceAtLeast(1)
         val ambiguity = when {
             exceedsStorageLimit ->
-                "$rawNumStr is larger than the largest target Dayseed can store ($targetInt $resolvedUnit). Enter a smaller value."
+                "$rawNumStr is larger than the largest target Evergrove can store ($targetInt $resolvedUnit). Enter a smaller value."
             hasMultipleNumbers -> "Multiple numbers detected — using $targetInt $resolvedUnit as the target."
             rawUnitPhrase.isBlank() -> "No unit specified after $targetInt — using '$resolvedUnit'."
             else -> null
@@ -506,7 +506,7 @@ object HabitNaturalLanguageParser {
             val encodedUnit = UnitFormatter.encodeUnitWithScale(spec.canonicalUnitCode, effectiveScale)
             val ambiguity = when {
                 exceedsStorageLimit ->
-                    "${spec.symbol}${parsedDecimal.toPlainString()} is larger than the largest target Dayseed can store (${spec.symbol}$formattedDecimalPlain). Enter a smaller value."
+                    "${spec.symbol}${parsedDecimal.toPlainString()} is larger than the largest target Evergrove can store (${spec.symbol}$formattedDecimalPlain). Enter a smaller value."
                 hasMultipleNumbers ->
                     "Multiple numbers detected — using ${spec.symbol}$formattedDecimalPlain ${spec.canonicalUnitCode}."
                 else -> extraAmbiguity
@@ -541,7 +541,7 @@ object HabitNaturalLanguageParser {
             .coerceAtLeast(1)
         val ambiguity = when {
             exceedsStorageLimit ->
-                "${spec.symbol}${parsedDecimal.toPlainString()} is larger than the largest target Dayseed can store ($targetInt). Enter a smaller value."
+                "${spec.symbol}${parsedDecimal.toPlainString()} is larger than the largest target Evergrove can store ($targetInt). Enter a smaller value."
             hasMultipleNumbers ->
                 "Multiple numbers detected — using ${spec.symbol}$targetInt ${spec.canonicalUnitCode}."
             else -> extraAmbiguity
@@ -959,7 +959,7 @@ object UnitFormatter {
         val maxValue = maxSupportedWholeValue(scale)
         val rounded = bd.setScale(scale, RoundingMode.HALF_UP)
         return if (rounded > maxValue) {
-            "That target is larger than Dayseed can store. Enter a value up to ${maxValue.toPlainString()}."
+            "That target is larger than Evergrove can store. Enter a value up to ${maxValue.toPlainString()}."
         } else {
             null
         }

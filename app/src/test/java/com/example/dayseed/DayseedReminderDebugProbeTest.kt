@@ -86,7 +86,7 @@ class DayseedReminderDebugProbeTest {
         ReminderDebugProbe.startProbe(context)
 
         // Preference row is a report only (readable, not a gate) and shows its value.
-        val preferenceStep = stepNamed("Dayseed reminder preference (report only)")
+        val preferenceStep = stepNamed("Evergrove reminder preference (report only)")
         assertTrue(preferenceStep.ok)
         assertTrue(preferenceStep.detail.contains("reminders_enabled ="))
 

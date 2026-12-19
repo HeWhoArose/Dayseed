@@ -357,7 +357,7 @@ fun AppearancePanel(
 
     PanelTitle(
         "Appearance",
-        "How Dayseed looks. Botanical themes follow the time of day: Morning 5am, Day 11am, Evening 4pm, " +
+        "How Evergrove looks. Botanical themes follow the time of day: Morning 5am, Day 11am, Evening 4pm, " +
             "Night 7pm. Every theme greets you by the time of day."
     )
     Spacer(modifier = Modifier.height(12.dp))
@@ -443,7 +443,7 @@ fun NotificationsPanel(viewModel: DayseedViewModel) {
             modifier = Modifier.fillMaxWidth().testTag("notifications_off_notice")
         ) {
             Text(
-                text = "Notifications are off for Dayseed, so reminders can't reach you.",
+                text = "Notifications are off for Evergrove, so reminders can't reach you.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onErrorContainer,
                 modifier = Modifier.padding(12.dp)
@@ -470,7 +470,7 @@ fun NotificationsPanel(viewModel: DayseedViewModel) {
     OutlinedButton(
         onClick = {
             val posted = allowed && com.example.dayseed.data.ReminderNotifier.postWeeklyReminder(
-                context, "dayseed_preview", 9_001, "Preview", "This is how a Dayseed reminder looks and sounds."
+                context, "dayseed_preview", 9_001, "Preview", "This is how an Evergrove reminder looks and sounds."
             )
             android.widget.Toast.makeText(
                 context,
@@ -745,14 +745,14 @@ fun JournalExportPanel(
 
 @Composable
 fun PrivacyPanel() {
-    PanelTitle("How Dayseed protects your privacy")
+    PanelTitle("How Evergrove protects your privacy")
     Spacer(modifier = Modifier.height(10.dp))
     PrivacyParagraph(
         "On this device only. Your habits, tracking history and journal text are stored in a " +
             "local database and are never sent to a server. There is no account and no tracking."
     )
     PrivacyParagraph(
-        "Android's own backup won't carry your records. Dayseed asks Android to exclude its " +
+        "Android's own backup won't carry your records. Evergrove asks Android to exclude its " +
             "data from platform backups and device transfer. To move to a new phone, create a " +
             "portable backup file first and restore it there."
     )
@@ -870,7 +870,7 @@ fun RemovedHabitsPanel(
 @Composable
 fun AutoBackupPanel(viewModel: DayseedViewModel) {
     val settings by viewModel.appSettings.collectAsState()
-    PanelTitle("Automatic backup", "Saves a backup file into a folder you choose, about once a day when you open Dayseed. The newest 7 are kept.")
+    PanelTitle("Automatic backup", "Saves a backup file into a folder you choose, about once a day when you open Evergrove. The newest 7 are kept.")
     Spacer(modifier = Modifier.height(12.dp))
     AutoBackupControls(
         viewModel = viewModel,
@@ -918,7 +918,7 @@ fun NamePanel(viewModel: DayseedViewModel, currentName: String, onDone: () -> Un
 
 @Composable
 fun AboutPanel() {
-    PanelTitle("About Dayseed")
+    PanelTitle("About Evergrove")
     Spacer(modifier = Modifier.height(12.dp))
     com.example.dayseed.ui.components.DayseedOpeningBrandLockup(
         emblemSize = 68.dp,
@@ -927,7 +927,7 @@ fun AboutPanel() {
     )
     Spacer(modifier = Modifier.height(12.dp))
     Text(
-        text = "Dayseed ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})",
+        text = "Evergrove ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})",
         style = MaterialTheme.typography.bodyMedium,
         fontWeight = FontWeight.Medium,
         modifier = Modifier.testTag("about_version_text")
@@ -1036,7 +1036,7 @@ fun BackupRestorePanel(
         saveFileError = null
         saveFileMessage = null
         // Ask the provider for the real document name: Android may adjust the requested name
-        // (e.g. a numbered duplicate like "dayseed-backup-2026-01-01 (1).dayseed.json") instead
+        // (e.g. a numbered duplicate like "evergrove-backup-2026-01-01 (1).json") instead
         // of overwriting an existing document, so the user should see what was actually created.
         saveFileName = SettingsSupport.resolveDocumentDisplayName(context.contentResolver, uri)
         coroutineScope.launch {
@@ -1062,7 +1062,7 @@ fun BackupRestorePanel(
                     "If an existing file had the same name, Android may have created a numbered " +
                     "copy such as \"" + (saveFileName?.substringBeforeLast(".") ?: "file") + " (1)…" +
                     "\" instead of overwriting it — the newest document is the one just written. " +
-                    "Dayseed does not track or update this file later."
+                    "Evergrove does not track or update this file later."
             } catch (e: Exception) {
                 saveFileError = "That backup could not be written or verified there. " +
                     "Nothing was reported as saved. (${e.message ?: "storage error"})"
@@ -1091,13 +1091,13 @@ fun BackupRestorePanel(
             if (text.isBlank()) throw IllegalStateException("The selected backup is empty")
             val summary = SettingsSupport.inspectBackupPayloadSummary(text)
             if (summary == null && !text.trimStart().startsWith("{")) {
-                throw IllegalStateException("Doesn't look like a Dayseed backup file")
+                throw IllegalStateException("Doesn't look like an Evergrove backup file")
             }
             restoreError = null
             restoreJsonInput = text
             showRestoreDialog = true
         } catch (e: Exception) {
-            filePickerError = "That file could not be read as a Dayseed backup. " +
+            filePickerError = "That file could not be read as an Evergrove backup. " +
                 "Nothing was changed. (${e.message ?: "could not open file"})"
         }
     }
@@ -1176,7 +1176,7 @@ fun BackupRestorePanel(
         SettingsGroupCard {
             Column(modifier = Modifier.padding(16.dp)) {
                 PanelTitle(
-                    "Portable backup (.dayseed.json)",
+                    "Portable backup (.json)",
                     "One file holding everything: habits, entries, reflections and settings, with an " +
                         "optional password. A forgotten password means the file cannot be opened."
                 )
@@ -1282,7 +1282,7 @@ fun BackupRestorePanel(
                                     android.content.Context.CLIPBOARD_SERVICE
                                 ) as android.content.ClipboardManager
                                 clipboard.setPrimaryClip(
-                                    android.content.ClipData.newPlainText("Dayseed Backup", json)
+                                    android.content.ClipData.newPlainText("Evergrove Backup", json)
                                 )
                             }
                         },
@@ -1323,7 +1323,7 @@ fun BackupRestorePanel(
                         saveFileMessage = null
                         saveFileError = null
                         filePickerError = null
-                        saveBackupLauncher.launch("dayseed-backup-${java.time.LocalDate.now()}.dayseed.json")
+                        saveBackupLauncher.launch("evergrove-backup-${java.time.LocalDate.now()}.json")
                     },
                     enabled = passwordReady,
                     modifier = Modifier
@@ -1344,7 +1344,7 @@ fun BackupRestorePanel(
             Column(modifier = Modifier.padding(16.dp)) {
                 PanelTitle(
                     "Restore from a backup",
-                    "Before importing, Dayseed creates and verifies an automatic safety backup of your current records."
+                    "Before importing, Evergrove creates and verifies an automatic safety backup of your current records."
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 OutlinedButton(

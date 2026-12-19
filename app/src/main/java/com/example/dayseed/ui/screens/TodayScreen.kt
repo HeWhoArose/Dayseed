@@ -938,7 +938,7 @@ private fun FirstUseWelcomeCard(
             // Eyebrow + hero heading. The time-aware greeting and the canonical motto belong to
             // the surrounding first-use scene, so they are intentionally not repeated here.
             Text(
-                text = if (!onboardingCompleted) "Welcome to Dayseed" else "Your garden is waiting",
+                text = if (!onboardingCompleted) "Welcome to Evergrove" else "Your garden is waiting",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.testTag("onboarding_welcome_eyebrow")
@@ -990,7 +990,7 @@ private fun FirstUseWelcomeCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Set Up Dayseed", fontWeight = FontWeight.SemiBold)
+                    Text("Set Up Evergrove", fontWeight = FontWeight.SemiBold)
                     Spacer(modifier = Modifier.width(4.dp))
                     Icon(
                         imageVector = if (showSetupChecklist) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
@@ -1006,7 +1006,7 @@ private fun FirstUseWelcomeCard(
                             .heightIn(min = 48.dp)
                             .testTag("onboarding_dismiss_btn")
                     ) {
-                        Text("Explore Dayseed")
+                        Text("Explore Evergrove")
                     }
                 }
             }

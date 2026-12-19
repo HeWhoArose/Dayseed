@@ -624,7 +624,7 @@ fun CreateEditHabitScreen(
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
                             Text(
-                                text = "Dayseed now derives progress from what you record. Pick a Quantity, Duration or Simple check-off goal below to keep this habit's history and carry on without manual effort chips.",
+                                text = "Evergrove now derives progress from what you record. Pick a Quantity, Duration or Simple check-off goal below to keep this habit's history and carry on without manual effort chips.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )

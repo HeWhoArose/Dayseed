@@ -329,13 +329,13 @@ fun SettingsScreen(
             item {
                 SettingsSectionLabel(
                     text = "Privacy & about",
-                    supporting = "How Dayseed keeps your records private and offline on this device."
+                    supporting = "How Evergrove keeps your records private and offline on this device."
                 )
             }
             item {
                 SettingsGroupCard {
                     SettingsRow(
-                        label = "How Dayseed protects your privacy",
+                        label = "How Evergrove protects your privacy",
                         summary = "On-device SQLite only · no accounts · platform cloud backup off",
                         icon = Icons.Default.Lock,
                         onClick = { activeSheet = SettingsSheet.PRIVACY },
@@ -351,7 +351,7 @@ fun SettingsScreen(
                     )
                     SettingsRowDivider()
                     SettingsRow(
-                        label = "How Dayseed works",
+                        label = "How Evergrove works",
                         summary = "A quick tour of logging, the Grove and the Journal",
                         icon = Icons.Default.Info,
                         onClick = { activeSheet = SettingsSheet.TOUR },
@@ -359,7 +359,7 @@ fun SettingsScreen(
                     )
                     SettingsRowDivider()
                     SettingsRow(
-                        label = "About Dayseed",
+                        label = "About Evergrove",
                         summary = "Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · Your progress is more than your streak",
                         icon = Icons.Default.Info,
                         onClick = { activeSheet = SettingsSheet.ABOUT },
@@ -440,7 +440,7 @@ fun SettingsScreen(
             title = { Text("Delete all data?", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "This removes everything Dayseed keeps on this device: habits and their " +
+                    "This removes everything Evergrove keeps on this device: habits and their " +
                         "history, tracking records and notes, journal entries and drafts, " +
                         "preferences, and unfinished restore work.\n\n" +
                         "Files you exported, copies saved elsewhere, or Android-held backups " +

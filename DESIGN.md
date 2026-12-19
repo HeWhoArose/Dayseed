@@ -1,4 +1,6 @@
-# Dayseed Design System
+# Evergrove Design System (formerly Dayseed)
+
+> **Brand note (D-252):** the product is now **Evergrove: Habit & Journal**; "Dayseed" is its former development name and still appears in token names, code identifiers and history below. The visual system is unchanged by the rename.
 
 **Authority:** This is the single authoritative reference for design tokens, typography rules, component behaviour, and visual-system decisions.  
 **Status:** Research baseline only; candidate tokens and patterns are **not approved for implementation**.  

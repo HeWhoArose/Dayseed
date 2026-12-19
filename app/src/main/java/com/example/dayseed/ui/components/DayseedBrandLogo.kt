@@ -54,7 +54,7 @@ enum class DayseedLogoColorMode {
     MONOCHROME
 }
 
-const val DAYSEED_BRAND_NAME = "Dayseed"
+const val DAYSEED_BRAND_NAME = "Evergrove"
 const val DAYSEED_OFFICIAL_MOTTO = "Your progress is more than your streak."
 
 private data class DayseedEmblemPalette(
@@ -163,7 +163,7 @@ fun DayseedLogoSymbol(
     size: Dp = 48.dp,
     colorMode: DayseedLogoColorMode = DayseedLogoColorMode.AUTO,
     monochromeTint: Color = MaterialTheme.colorScheme.onSurface,
-    contentDesc: String? = "Dayseed emblem"
+    contentDesc: String? = "Evergrove emblem"
 ) {
     val palette = resolveEmblemPalette(colorMode, monochromeTint)
     val paths = remember { DayseedMasterVectorPaths() }
@@ -226,7 +226,7 @@ fun DayseedHorizontalLockup(
  *
  * Displays:
  * 1. The Dayseed emblem
- * 2. The wordmark "Dayseed"
+ * 2. The wordmark "Evergrove"
  * 3. Below the wordmark, in smaller, calmer supporting text:
  *    "Your progress is more than your streak." (with no second tagline).
  */
@@ -246,7 +246,7 @@ fun DayseedOpeningBrandLockup(
         DayseedLogoSymbol(
             size = emblemSize,
             colorMode = colorMode,
-            contentDesc = "Dayseed seed and emerging sprout emblem"
+            contentDesc = "Evergrove seed and emerging sprout emblem"
         )
         Spacer(modifier = Modifier.height(10.dp))
         Text(
